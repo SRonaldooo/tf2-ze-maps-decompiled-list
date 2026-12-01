@@ -16,7 +16,7 @@ The repository keeps **original/decompiled VMF inputs** separate from **generate
 
 ## What the analysis looks for
 
-The extractor preserves entity properties and I/O connections for gameplay-relevant entities. It highlights:
+The extractor preserves entity properties and I/O connections for gameplay-relevant entities. Its JSON and catalog include a SHA-256 fingerprint of every analyzed VMF. BSP-decompiled analysis also records the BSP hash, BSPSource version and Steam App ID in provenance metadata, without storing the download URL. It highlights:
 
 - `team_round_timer`, `logic_timer` and map-issued `roundtime` commands;
 - `point_servercommand` / `point_clientcommand` and their command outputs;
@@ -55,7 +55,7 @@ Yes. This repository uses **[BSPSource](https://github.com/ata4/bspsrc)**, an op
 6. Optionally enable embedded-file extraction when you also need custom packed models/materials. It is not needed for entity and I/O analysis.
 7. Download the `ze-map-bsp-analysis` artifact after the workflow succeeds.
 
-The artifact contains the reconstructed VMF, readable logic summary, structured JSON, Markdown report and decompiler log. **The workflow does not commit the BSP or VMF to this repository.** Review the output, map author's permissions and attribution requirements before adding a VMF to `vmf/`.
+The artifact contains the reconstructed VMF, readable logic summary, structured JSON, Markdown report, decompiler log and provenance.json. The manifest records the source BSP SHA-256, file size, BSPSource version and Steam App ID; it does not record the download URL. **The workflow does not commit the BSP or VMF to this repository.** Review the output, map author's permissions and attribution requirements before adding a VMF to `vmf/`.
 
 The workflow downloads the pinned BSPSource `v1.4.8` Linux bundle and verifies its published SHA-256 before running it. The tool is downloaded at execution time; its binary is not vendored in this repository.
 

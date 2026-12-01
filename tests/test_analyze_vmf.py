@@ -46,15 +46,23 @@ class VmfParserTests(unittest.TestCase):
             output_root = base / "out"
             vmf_root.mkdir()
             (vmf_root / "ze_sample.vmf").write_text(read_fixture_text(), encoding="utf-8")
-            items = write_outputs(vmf_root, output_root, [vmf_root / "ze_sample.vmf"])
+            provenance = {"type": "bsp-decompiled", "decompiler": "BSPSource", "decompiler_version": "v1.4.8", "steam_app_id": 440, "bsp_sha256": "abc123", "bsp_size_bytes": 12345}
+            items = write_outputs(vmf_root, output_root, [vmf_root / "ze_sample.vmf"], provenance)
             self.assertEqual(len(items), 1)
             self.assertTrue((output_root / "logic" / "ze_sample_logic.txt").is_file())
             data_path = output_root / "data" / "ze_sample.json"
             report_path = output_root / "reports" / "ze_sample.md"
             catalog_path = output_root / "catalog" / "index.json"
             self.assertTrue(report_path.is_file())
-            self.assertEqual(json.loads(data_path.read_text(encoding="utf-8"))["map_name"], "ze_sample")
-            self.assertEqual(json.loads(catalog_path.read_text(encoding="utf-8"))["map_count"], 1)
+            data = json.loads(data_path.read_text(encoding="utf-8"))
+            self.assertEqual(data["map_name"], "ze_sample")
+            self.assertEqual(data["provenance"]["decompiler_version"], "v1.4.8")
+            self.assertEqual(len(data["source_integrity"]["sha256"]), 64)
+            self.assertGreater(data["source_integrity"]["size_bytes"], 0)
+            catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+            self.assertEqual(catalog["schema_version"], 2)
+            self.assertEqual(catalog["map_count"], 1)
+            self.assertEqual(catalog["maps"][0]["source_sha256"], data["source_integrity"]["sha256"])
 
 
 if __name__ == "__main__":

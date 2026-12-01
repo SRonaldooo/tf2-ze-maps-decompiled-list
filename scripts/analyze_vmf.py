@@ -7,6 +7,7 @@ which matters for repeated entities and repeated I/O outputs in VMF files.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -14,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 NUMBER_RE = re.compile(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?")
 SAFE_NAME_RE = re.compile(r"[^A-Za-z0-9_.-]+")
 ESC = "\x1b"
@@ -252,8 +253,14 @@ def map_id_for(path: Path, vmf_root: Path) -> str:
     return SAFE_NAME_RE.sub("_", relative.as_posix().replace("/", "__"))
 
 
-def summarize_map(path: Path, vmf_root: Path) -> dict[str, Any]:
-    text = path.read_text(encoding="utf-8", errors="replace")
+def summarize_map(
+    path: Path,
+    vmf_root: Path,
+    provenance: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    source_bytes = path.read_bytes()
+    source_sha256 = hashlib.sha256(source_bytes).hexdigest()
+    text = source_bytes.decode("utf-8", errors="replace")
     root = parse_vmf_text(text)
     entity_sections = [value for key, value in root if key == "entity" and isinstance(value, list)]
     entities = [parse_entity(section, index) for index, section in enumerate(entity_sections, start=1)]
@@ -311,6 +318,8 @@ def summarize_map(path: Path, vmf_root: Path) -> dict[str, Any]:
         "map_id": map_id,
         "map_name": map_name,
         "source_file": path.relative_to(vmf_root).as_posix(),
+        "source_integrity": {"size_bytes": len(source_bytes), "sha256": source_sha256},
+        "provenance": provenance or {"type": "vmf"},
         "extraction": {
             "tool": "scripts/analyze_vmf.py",
             "parser": "Python standard-library KeyValues parser",
@@ -512,7 +521,7 @@ def render_report(data: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def write_outputs(vmf_root: Path, output_root: Path, paths: Iterable[Path]) -> list[dict[str, Any]]:
+def write_outputs(vmf_root: Path, output_root: Path, paths: Iterable[Path], provenance: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     logic_dir = output_root / "logic"
     data_dir = output_root / "data"
     reports_dir = output_root / "reports"
@@ -522,7 +531,7 @@ def write_outputs(vmf_root: Path, output_root: Path, paths: Iterable[Path]) -> l
     maps: list[dict[str, Any]] = []
     expected = {"logic": set(), "data": set(), "reports": set()}
     for path in sorted(paths):
-        analysis = summarize_map(path, vmf_root)
+        analysis = summarize_map(path, vmf_root, provenance)
         map_id = analysis["map_id"]
         logic_name = f"{map_id}_logic.txt"
         json_name = f"{map_id}.json"
@@ -540,6 +549,9 @@ def write_outputs(vmf_root: Path, output_root: Path, paths: Iterable[Path]) -> l
             "entity_count": analysis["stats"]["entity_count"],
             "relevant_entity_count": analysis["stats"]["relevant_entity_count"],
             "connection_count": analysis["stats"]["connection_count"],
+            "source_size_bytes": analysis["source_integrity"]["size_bytes"],
+            "source_sha256": analysis["source_integrity"]["sha256"],
+            "provenance": analysis["provenance"],
             "class_counts": analysis["stats"]["class_counts"],
             "server_command_count": len(analysis["systems"]["server_commands"]),
             "timer_count": len(analysis["systems"]["round_timers"]),
@@ -576,7 +588,11 @@ def main() -> int:
     parser.add_argument("--vmf-root", type=Path, default=Path("vmf"), help="Root directory containing VMF files (recursive).")
     parser.add_argument("--output-root", type=Path, default=Path("."), help="Directory where logic/, data/, reports/ and catalog/ are written.")
     parser.add_argument("--input", type=Path, help="Analyze one VMF file instead of scanning --vmf-root.")
+    parser.add_argument("--provenance", type=Path, help="Optional JSON provenance manifest.")
     args = parser.parse_args()
+    provenance = json.loads(args.provenance.read_text(encoding="utf-8")) if args.provenance else None
+    if provenance is not None and not isinstance(provenance, dict):
+        parser.error("--provenance must contain a JSON object.")
 
     if args.input:
         one = args.input.resolve()
@@ -595,7 +611,7 @@ def main() -> int:
         return 1
 
     try:
-        maps = write_outputs(root, args.output_root.resolve(), paths)
+        maps = write_outputs(root, args.output_root.resolve(), paths, provenance)
     except (OSError, UnicodeError, VmfParseError) as exc:
         print(f"VMF analysis failed: {exc}", file=sys.stderr)
         return 1

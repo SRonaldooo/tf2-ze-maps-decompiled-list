@@ -28,6 +28,7 @@ permissions:
 jobs:
   decompile:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -81,8 +82,9 @@ jobs:
           chmod +x "$BSPSRC_LAUNCHER"
 
           echo "Downloading requested BSP..."
-          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 \
-            --max-filesize 2147483648 "$BSP_URL" --output "$WORK/input.bsp"
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 --fail --location --retry 3 \
+            --connect-timeout 30 --max-time 900 --max-filesize 2147483648 \
+            "$BSP_URL" --output "$WORK/input.bsp"
           test -s "$WORK/input.bsp"
           python - "$WORK/input.bsp" <<'PY'
           import pathlib, sys
@@ -94,6 +96,26 @@ jobs:
           print(f'BSP input verified: {path.stat().st_size:,} bytes')
           PY
 
+          python - "$WORK/input.bsp" "$WORK/provenance.json" "$APP_ID" <<'PY'
+          import hashlib
+          import json
+          import pathlib
+          import sys
+
+          bsp_path = pathlib.Path(sys.argv[1])
+          metadata = {
+              "type": "bsp-decompiled",
+              "decompiler": "BSPSource",
+              "decompiler_version": "v1.4.8",
+              "steam_app_id": int(sys.argv[3]),
+              "bsp_sha256": hashlib.sha256(bsp_path.read_bytes()).hexdigest(),
+              "bsp_size_bytes": bsp_path.stat().st_size,
+          }
+          pathlib.Path(sys.argv[2]).write_text(
+              json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+
           VMF_PATH="$VMF_DIR/$MAP_NAME.vmf"
           EXTRA_ARGS=()
           if [[ "$UNPACK_EMBEDDED" == "true" ]]; then
@@ -102,21 +124,24 @@ jobs:
 
           echo "Running BSPSource for Steam App ID $APP_ID..."
           set -o pipefail
-          "$BSPSRC_LAUNCHER" --appid "$APP_ID" "${EXTRA_ARGS[@]}" \
+          timeout --signal=TERM 30m "$BSPSRC_LAUNCHER" --appid "$APP_ID" "${EXTRA_ARGS[@]}" \
             --output "$VMF_PATH" "$WORK/input.bsp" 2>&1 | tee "$WORK/decompiler.log"
           test -s "$VMF_PATH"
 
           echo "Extracting gameplay-relevant map logic..."
-          python scripts/analyze_vmf.py --input "$VMF_PATH" --output-root "$ANALYSIS_DIR"
+          python scripts/analyze_vmf.py --input "$VMF_PATH" --output-root "$ANALYSIS_DIR" \
+            --provenance "$WORK/provenance.json"
 
           mkdir -p "$WORK/artifact"
           cp "$VMF_PATH" "$WORK/artifact/"
+          cp "$WORK/provenance.json" "$WORK/artifact/"
           cp -a "$ANALYSIS_DIR/logic" "$ANALYSIS_DIR/data" "$ANALYSIS_DIR/reports" "$ANALYSIS_DIR/catalog" "$WORK/artifact/"
           cp "$WORK/decompiler.log" "$WORK/artifact/"
           cat > "$WORK/artifact/README.txt" <<EOF
           BSPSource v1.4.8 decompilation and ZE map analysis
           Map: $MAP_NAME
           Steam App ID: $APP_ID
+          Provenance manifest: provenance.json (contains BSP SHA-256 and size)
 
           The VMF is a reconstruction of the compiled BSP, not the original Hammer source.
           Review the map author's licence and attribution requirements before redistributing it.
