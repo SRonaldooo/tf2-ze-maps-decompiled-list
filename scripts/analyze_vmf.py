@@ -471,6 +471,25 @@ def render_report(data: dict[str, Any]) -> str:
     else:
         lines.append("No Command outputs detected.")
 
+    lines.extend(["", "## Client-command outputs", ""])
+    if systems["client_commands"]:
+        for item in systems["client_commands"]:
+            lines.append(
+                f"- {item['source']} / {item['event']} (+{fmt_value(item['delay'])}s): {item['command']}"
+            )
+    else:
+        lines.append("No point_clientcommand outputs detected.")
+
+    lines.extend(["", "## Unclassified Command outputs", ""])
+    if systems["unclassified_commands"]:
+        for item in systems["unclassified_commands"]:
+            lines.append(
+                f"- {item['source']} -> {item['target']} ({item['target_classname']}): {item['command']}"
+            )
+        lines.append("Review these outputs before treating them as server commands.")
+    else:
+        lines.append("No unclassified Command outputs detected.")
+
     lines.extend(["", "## Timer-related commands", ""])
     if systems["timer_related_commands"]:
         lines.extend(f"- {command}" for command in systems["timer_related_commands"])

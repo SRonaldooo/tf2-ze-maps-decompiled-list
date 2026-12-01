@@ -65,5 +65,35 @@ class VmfParserTests(unittest.TestCase):
             self.assertEqual(catalog["maps"][0]["source_sha256"], data["source_integrity"]["sha256"])
 
 
+    def test_classifies_server_and_client_command_outputs(self):
+        vmf_text = read_fixture_text() + """
+entity
+{
+    "id" "8"
+    "classname" "point_clientcommand"
+    "targetname" "client_commands"
+}
+entity
+{
+    "id" "9"
+    "classname" "logic_relay"
+    "targetname" "client_relay"
+    "connections"
+    {
+        "OnTrigger" "client_commands\x1bCommand\x1bsay client only\x1b0\x1b-1"
+    }
+}
+"""
+        with tempfile.TemporaryDirectory() as temp:
+            vmf_root = Path(temp)
+            vmf_path = vmf_root / "ze_commands.vmf"
+            vmf_path.write_text(vmf_text, encoding="utf-8")
+            analysis = summarize_map(vmf_path, vmf_root)
+            systems = analysis["systems"]
+            self.assertEqual(len(systems["server_commands"]), 2)
+            self.assertEqual(len(systems["client_commands"]), 1)
+            self.assertEqual(len(systems["unclassified_commands"]), 0)
+            self.assertEqual(systems["client_commands"][0]["command"], "say client only")
+
 if __name__ == "__main__":
     unittest.main()

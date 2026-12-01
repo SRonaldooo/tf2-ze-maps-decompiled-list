@@ -16,7 +16,7 @@ The repository keeps **original/decompiled VMF inputs** separate from **generate
 
 ## What the analysis looks for
 
-The extractor preserves entity properties and I/O connections for gameplay-relevant entities. Its JSON and catalog include a SHA-256 fingerprint of every analyzed VMF. BSP-decompiled analysis also records the BSP hash, BSPSource version and Steam App ID in provenance metadata, without storing the download URL. It highlights:
+The extractor preserves entity properties and I/O connections for gameplay-relevant entities. Its JSON and catalog include a SHA-256 fingerprint of every analyzed VMF. BSP-decompiled analysis also records the BSP hash, BSPSource version and Steam App ID in provenance metadata, without storing the download URL. Command outputs are classified by their receiving entity: point_servercommand outputs are reported as server commands, point_clientcommand outputs are kept separate, and unresolved or other targets are flagged for review. It highlights:
 
 - `team_round_timer`, `logic_timer` and map-issued `roundtime` commands;
 - `point_servercommand` / `point_clientcommand` and their command outputs;
