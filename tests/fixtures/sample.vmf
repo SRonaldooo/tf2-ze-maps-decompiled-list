@@ -1,0 +1,57 @@
+// Minimal Source VMF fixture for parser regression tests.
+versioninfo
+{
+    "editorversion" "400"
+}
+entity
+{
+    "id" "1"
+    "classname" "point_servercommand"
+    "targetname" "map_commands"
+}
+entity
+{
+    "id" "2"
+    "classname" "logic_auto"
+    "connections"
+    {
+        "OnMapSpawn" "map_commands\x1bCommand\x1broundtime_new 1800\x1b0\x1b-1"
+        "OnMapSpawn" "map_commands\x1bCommand\x1bsay \"hello\"\x1b2\x1b-1"
+    }
+}
+entity
+{
+    "id" "3"
+    "classname" "team_round_timer"
+    "targetname" "round_timer"
+    "startdisabled" "0"
+}
+entity
+{
+    "id" "4"
+    "classname" "filter_activator_tfteam"
+    "targetname" "filter_red"
+    "TeamNum" "2"
+}
+entity
+{
+    "id" "5"
+    "classname" "trigger_teleport"
+    "targetname" "anticamp_tp"
+    "target" "zombie_dest"
+    "filtername" "filter_red"
+    "StartDisabled" "1"
+}
+entity
+{
+    "id" "6"
+    "classname" "info_player_teamspawn"
+    "TeamNum" "2"
+    "origin" "1 2 3"
+}
+entity
+{
+    "id" "7"
+    "classname" "math_counter"
+    "targetname" "stage_counter"
+}

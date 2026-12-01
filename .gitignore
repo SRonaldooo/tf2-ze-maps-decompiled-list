@@ -1,0 +1,19 @@
+# Raw BSPs and temporary decompiler output are not committed by default.
+bsp-inbox/
+*.bsp
+*.bsp.bz2
+*.bsp.gz
+
+# Local tools and build output.
+.tools/
+.tmp/
+out/
+build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor / OS files.
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,134 @@
+name: Decompile BSP and analyze
+
+on:
+  workflow_dispatch:
+    inputs:
+      bsp_url:
+        description: Direct HTTPS download URL for a Source-engine .bsp file
+        required: true
+        type: string
+      map_name:
+        description: Output map name (letters, digits, dot, underscore and dash only)
+        required: true
+        type: string
+      app_id:
+        description: Steam App ID (440 for Team Fortress 2)
+        required: true
+        default: '440'
+        type: string
+      unpack_embedded:
+        description: Also extract embedded models/materials from the BSP (not needed for entity analysis)
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Decompile BSP and generate analysis artifact
+        env:
+          BSP_URL: ${{ inputs.bsp_url }}
+          MAP_NAME: ${{ inputs.map_name }}
+          APP_ID: ${{ inputs.app_id }}
+          UNPACK_EMBEDDED: ${{ inputs.unpack_embedded }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$BSP_URL" != https://* ]]; then
+            echo "BSP_URL must be a direct HTTPS download URL." >&2
+            exit 1
+          fi
+          if [[ ! "$MAP_NAME" =~ ^[A-Za-z0-9_.-]+$ ]]; then
+            echo "MAP_NAME may contain only letters, digits, dot, underscore and dash." >&2
+            exit 1
+          fi
+          if [[ ! "$APP_ID" =~ ^[0-9]+$ ]]; then
+            echo "APP_ID must be numeric." >&2
+            exit 1
+          fi
+
+          WORK="$RUNNER_TEMP/ze-map-work"
+          TOOLS="$WORK/bspsrc"
+          VMF_DIR="$WORK/vmf"
+          ANALYSIS_DIR="$WORK/analysis"
+          mkdir -p "$TOOLS" "$VMF_DIR" "$ANALYSIS_DIR"
+
+          echo "Downloading BSPSource v1.4.8..."
+          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 \
+            "https://github.com/ata4/bspsrc/releases/download/v1.4.8/bspsrc-linux.zip" \
+            --output "$WORK/bspsrc-linux.zip"
+          echo "646c3dcc7cdc58650a96ad985a0e093bf3ef1e53b43e01aae01168910d14a32d  $WORK/bspsrc-linux.zip" | sha256sum --check --status
+          unzip -q "$WORK/bspsrc-linux.zip" -d "$TOOLS"
+
+          BSPSRC_LAUNCHER="$(find "$TOOLS" -type f -name 'bspsrc.sh' -print -quit)"
+          if [[ -z "$BSPSRC_LAUNCHER" ]]; then
+            echo "BSPSource launcher bspsrc.sh was not found in the verified release archive." >&2
+            find "$TOOLS" -maxdepth 2 -type f -print >&2
+            exit 1
+          fi
+          chmod +x "$BSPSRC_LAUNCHER"
+
+          echo "Downloading requested BSP..."
+          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 \
+            --max-filesize 2147483648 "$BSP_URL" --output "$WORK/input.bsp"
+          test -s "$WORK/input.bsp"
+          python - "$WORK/input.bsp" <<'PY'
+          import pathlib, sys
+          path = pathlib.Path(sys.argv[1])
+          with path.open('rb') as stream:
+              signature = stream.read(4)
+          if signature != b'VBSP':
+              raise SystemExit('Downloaded file does not have a Source BSP VBSP header.')
+          print(f'BSP input verified: {path.stat().st_size:,} bytes')
+          PY
+
+          VMF_PATH="$VMF_DIR/$MAP_NAME.vmf"
+          EXTRA_ARGS=()
+          if [[ "$UNPACK_EMBEDDED" == "true" ]]; then
+            EXTRA_ARGS+=(--unpack_embedded)
+          fi
+
+          echo "Running BSPSource for Steam App ID $APP_ID..."
+          set -o pipefail
+          "$BSPSRC_LAUNCHER" --appid "$APP_ID" "${EXTRA_ARGS[@]}" \
+            --output "$VMF_PATH" "$WORK/input.bsp" 2>&1 | tee "$WORK/decompiler.log"
+          test -s "$VMF_PATH"
+
+          echo "Extracting gameplay-relevant map logic..."
+          python scripts/analyze_vmf.py --input "$VMF_PATH" --output-root "$ANALYSIS_DIR"
+
+          mkdir -p "$WORK/artifact"
+          cp "$VMF_PATH" "$WORK/artifact/"
+          cp -a "$ANALYSIS_DIR/logic" "$ANALYSIS_DIR/data" "$ANALYSIS_DIR/reports" "$ANALYSIS_DIR/catalog" "$WORK/artifact/"
+          cp "$WORK/decompiler.log" "$WORK/artifact/"
+          cat > "$WORK/artifact/README.txt" <<EOF
+          BSPSource v1.4.8 decompilation and ZE map analysis
+          Map: $MAP_NAME
+          Steam App ID: $APP_ID
+
+          The VMF is a reconstruction of the compiled BSP, not the original Hammer source.
+          Review the map author's licence and attribution requirements before redistributing it.
+          See the repository README for details and known limitations.
+          EOF
+          cd "$WORK/artifact"
+          zip -qr "$RUNNER_TEMP/ze-map-bsp-analysis.zip" .
+
+      - name: Upload decompiled map and analysis
+        uses: actions/upload-artifact@v4
+        with:
+          name: ze-map-bsp-analysis
+          path: ${{ runner.temp }}/ze-map-bsp-analysis.zip
+          if-no-files-found: error
+          retention-days: 14

@@ -1,112 +1,44 @@
-name: Extract Compact ZE Map Logic
+name: Analyze VMF maps
 
 on:
   push:
     paths:
-      - 'vmf/**.vmf'
-      - 'vmf/**.txt'
+      - 'vmf/*.vmf'
+      - 'vmf/**/*.vmf'
+      - 'scripts/analyze_vmf.py'
+      - 'tests/**'
+      - '.github/workflows/filter_vmf.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  extract:
+  analyze:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
 
-      - name: Strip Geometry & Keep ZE Logic Only
-        run: |
-          mkdir -p logic
-          python3 - << 'EOF'
-          import glob, os, re
-          from collections import Counter
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-          KV_RE = re.compile(r'^\s*"([^"]+)"\s+"([^"]*)"')
-          NUM_RE = re.compile(r'[-+]?\d+(?:\.\d+)?')
-          KEEP_PREFIXES = (
-              "func_button", "func_rot_button", "func_breakable", "func_physbox",
-              "func_door", "func_movelinear", "func_tracktrain", "momentary_",
-              "trigger_", "logic_", "math_counter", "game_round_win", "game_text",
-              "point_servercommand", "point_clientcommand", "point_template",
-              "env_entity_maker", "point_teleport", "filter_", "weapon_", "item_"
-          )
+      - name: Run parser regression tests
+        run: python -m unittest discover -s tests -v
 
-          for path in sorted(glob.glob("vmf/*.*")):
-              spawns = Counter()
-              kept = []
-              in_ent, sub, depth, top = False, "", 0, ""
-              kv, conns, xs, ys, zs = {}, [], [], [], []
+      - name: Generate map analysis
+        run: python scripts/analyze_vmf.py --vmf-root vmf --output-root .
 
-              with open(path, "r", encoding="utf-8", errors="replace") as f:
-                  for raw in f:
-                      line = raw.strip()
-                      if not line or line.startswith("//"):
-                          continue
-                      if line == "{":
-                          depth += 1
-                          if depth == 1 and top == "entity":
-                              in_ent, sub, kv, conns, xs, ys, zs = True, "", {}, [], [], [], []
-                          elif in_ent and depth == 2:
-                              sub = top
-                          continue
-                      if line == "}":
-                          if in_ent and depth == 2:
-                              sub = ""
-                          elif in_ent and depth == 1:
-                              in_ent = False
-                              cn = kv.get("classname", "")
-                              if cn.startswith("info_player_"):
-                                  spawns[f"{cn} TeamNum={kv.get('TeamNum','?')}"] += 1
-                              elif conns or cn.startswith(KEEP_PREFIXES):
-                                  hdr = f"[{cn}] id={kv.get('id','')} name='{kv.get('targetname','')}'"
-                                  if xs:
-                                      cx = (min(xs) + max(xs)) * 0.5
-                                      cy = (min(ys) + max(ys)) * 0.5
-                                      cz = (min(zs) + max(zs)) * 0.5
-                                      hdr += f" brush_center=({cx:.0f},{cy:.0f},{cz:.0f})"
-                                  elif "origin" in kv:
-                                      hdr += f" origin=({kv['origin']})"
-                                  meta = [f"{k}='{v}'" for k, v in kv.items() if k not in ("id", "classname", "targetname", "origin", "angles")]
-                                  block = [hdr]
-                                  if meta:
-                                      block.append("  props: " + ", ".join(meta))
-                                  for io_k, io_v in conns:
-                                      block.append(f"  io: {io_k} -> {io_v.replace(chr(27), ' | ')}")
-                                  kept.append("\n".join(block))
-                          depth = max(0, depth - 1)
-                          continue
-
-                      m = KV_RE.match(line)
-                      if m:
-                          k, v = m.group(1), m.group(2)
-                          if in_ent:
-                              if depth == 1:
-                                  kv[k] = v
-                              elif depth == 2 and sub == "connections":
-                                  conns.append((k, v))
-                              elif sub == "solid" and k == "plane":
-                                  nums = [float(n) for n in NUM_RE.findall(v)]
-                                  xs.extend(nums[0::3])
-                                  ys.extend(nums[1::3])
-                                  zs.extend(nums[2::3])
-                      else:
-                          top = line.lower()
-
-              base = os.path.splitext(os.path.basename(path))[0]
-              out_file = f"logic/{base}_logic.txt"
-              with open(out_file, "w", encoding="utf-8") as out:
-                  out.write(f"=== COMPACT ZE LOGIC: {base} ({len(kept)} gameplay entities) ===\n")
-                  out.write("SPAWNS: " + ", ".join(f"{k}: {v}" for k, v in spawns.items()) + "\n\n")
-                  out.write("\n\n".join(kept) + "\n")
-              print(f"Generated {out_file} ({os.path.getsize(out_file)/1024:.1f} KB)")
-          EOF
-
-      - name: Commit Compact Logic Files
+      - name: Commit generated analysis
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add logic/
-          git diff --cached --quiet || git commit -m "chore: generate compact ZE logic files"
+          git add logic/ data/ reports/ catalog/index.json
+          if git diff --cached --quiet; then
+            echo "Generated analysis is already up to date."
+            exit 0
+          fi
+          git commit -m "chore: regenerate ZE map analysis"
           git push
