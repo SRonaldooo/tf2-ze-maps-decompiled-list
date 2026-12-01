@@ -1,0 +1,746 @@
+=== COMPACT ZE LOGIC: ze_metro_world_v1_2_tf2_d (143 gameplay entities) ===
+SPAWNS: info_player_teamspawn TeamNum=3: 16, info_player_teamspawn TeamNum=2: 16
+
+[filter_activator_tfteam] id=157158 name='filter_red' origin=(-688 -6208 32)
+  props: TeamNum='2', Negated='Allow entities that match criteria'
+
+[filter_activator_tfteam] id=157160 name='filter_blu' origin=(-672 -6208 32)
+  props: TeamNum='3', Negated='Allow entities that match criteria'
+
+[trigger_teleport] id=208219 name='afk_tp1' brush_center=(0,-2240,0)
+  props: target='afk_dest_1', StartDisabled='1', spawnflags='0'
+
+[trigger_teleport] id=174994 name='afk_tp1' brush_center=(160,-2528,-96)
+  props: target='afk_dest_1', StartDisabled='1', spawnflags='1'
+
+[func_door] id=10135 name='gate_1' brush_center=(-704,-2240,-384)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=10151 name='gate_2' brush_center=(-664,-3552,-416)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=10180 name='gate_3' brush_center=(1256,-4416,-704)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=10192 name='gate_4_l' brush_center=(1320,-5440,-720)
+  props: wait='-1', unlocked_sentence='0', speed='20', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 270 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=10212 name='gate_4_r' brush_center=(1320,-5376,-720)
+  props: wait='-1', unlocked_sentence='0', speed='20', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 90 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=11411 name='gate_5a_l' brush_center=(1664,-5800,-704)
+  props: wait='-1', unlocked_sentence='0', speed='25', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='1', dmg='99999', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=11425 name='gate_5b_l' brush_center=(1664,-6360,-704)
+  props: wait='-1', unlocked_sentence='0', speed='25', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=11431 name='gate_5b_r' brush_center=(1536,-6360,-704)
+  props: wait='-1', unlocked_sentence='0', speed='25', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='180 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=11439 name='gate_5a_r' brush_center=(1536,-5800,-704)
+  props: wait='-1', unlocked_sentence='0', speed='25', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='180 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='1', dmg='99999', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=13493 name='gate_7_l' brush_center=(1312,-7520,-976)
+  props: wait='-1', unlocked_sentence='0', speed='200', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 90 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='1', dmg='99999', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=13513 name='gate_7_r' brush_center=(1312,-7584,-976)
+  props: wait='-1', unlocked_sentence='0', speed='200', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 270 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='1', dmg='99999', disableshadows='0', disablereceiveshadows='0'
+
+[func_button] id=13670 name='' brush_center=(1272,-7648,-974)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Elevator arrives in 15 seconds. *** | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** It is here! *** | 14 | -1
+  io: OnPressed -> gate_7_l | Open |  | 15 | -1
+  io: OnPressed -> gate_7_r | Open |  | 15 | -1
+
+[func_door] id=15298 name='gate_6_l' brush_center=(1568,-6976,-960)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 270 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=15314 name='gate_6_r' brush_center=(1568,-6848,-960)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 90 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=22467 name='gate_9' brush_center=(2400,2048,-1888)
+  props: wait='-1', unlocked_sentence='0', speed='400', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', noise1='doors/vent_open1.wav', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_tracktrain] id=28292 name='lift_1' brush_center=(832,3200,-3232)
+  props: wheels='50', volume='10', velocitytype='0', target='lift_path_1', StopSound='plats/skylift_stop.wav', startspeed='200', StartSound='plats/skylift_move.wav', speed='0', spawnflags='531', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', orientationtype='1', MoveSoundMinTime='0', MoveSoundMinPitch='60', MoveSoundMaxTime='0', MoveSoundMaxPitch='200', ManualSpeedChanges='0', ManualDecelSpeed='0', ManualAccelSpeed='0', height='0', dmg='0', disableshadows='0', disablereceiveshadows='0', bank='0'
+
+[func_breakable] id=53321 name='' brush_center=(1078,5308,-5252)
+  props: spawnobject='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='2', health='5000', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+  io: OnBreak -> fade_fromblack_2,5 | Fade |  | 0 | -1
+  io: OnBreak -> shake_1 | StartShake |  | 0 | -1
+  io: OnBreak -> gameplay_srv_commands | Command | say *** !? *** | 0 | -1
+  io: OnBreak -> floodlight_light_turnoff_1 | TurnOff |  | 0 | -1
+  io: OnBreak -> crystal_door_1 | Kill |  | 0 | -1
+  io: OnBreak -> gameplay_srv_commands | Command | say *** RUN BACK TO THE LIFT! *** | 1 | -1
+  io: OnBreak -> containerroom_light | Kill |  | 0 | -1
+  io: OnBreak -> gameplay_srv_commands | Command | say *** RUN BACK TO THE LIFT! *** | 1.5 | -1
+  io: OnBreak -> gameplay_srv_commands | Command | say *** RUN BACK TO THE LIFT! *** | 2 | -1
+  io: OnBreak -> trig_1 | Enable |  | 0 | -1
+  io: OnBreak -> gameplay_srv_commands | Command | say *** DESTRUCTION IN 80 SECONDS *** | 5 | -1
+  io: OnBreak -> gameplay_srv_commands | Command | say *** DESTRUCTION IN 60 SECONDS *** | 25 | -1
+  io: OnBreak -> gameplay_srv_commands | Command | say *** DESTRUCTION IN 40 SECONDS *** | 45 | -1
+  io: OnBreak -> gameplay_srv_commands | Command | say *** DESTRUCTION IN 20 SECONDS *** | 65 | -1
+  io: OnBreak -> crystal_tp_1 | Enable |  | 85 | -1
+  io: OnBreak -> alarmlight_group_1 | TurnOn |  | 0 | -1
+  io: OnBreak -> fade_tocyan_5_h5 | Fade |  | 80 | -1
+  io: OnBreak -> trig_2 | Enable |  | 0 | -1
+  io: OnBreak -> zombieroom_glass | Break |  | 45 | -1
+  io: OnBreak -> gameplay_srv_commands | Command | say *** ZOMBIES INCOMING IN 10 SECONDS *** | 35 | -1
+  io: OnBreak -> gameplay_srv_commands | Command | say *** GET ON THE METAL GRATE NOW! *** | 75 | -1
+  io: OnBreak -> shake_1 | StartShake |  | 20 | -1
+  io: OnBreak -> shake_1 | StartShake |  | 40 | -1
+  io: OnBreak -> shake_1 | StartShake |  | 60 | -1
+  io: OnBreak -> #song2 | StopSound |  | 0.05 | -1
+  io: OnBreak -> #song3 | PlaySound |  | 0.05 | -1
+  io: OnBreak -> #song3 | Volume | 10 | 0 | -1
+  io: OnBreak -> #song2 | Volume | 0 | 0 | -1
+
+[func_breakable] id=57332 name='box_1' brush_center=(1312,6720,-4096)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='1', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=58617 name='gate_8' brush_center=(800,2112,-1952)
+  props: wait='-1', unlocked_sentence='0', speed='400', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', noise1='doors/vent_open1.wav', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=60655 name='gate_11' brush_center=(1216,5256,-3968)
+  props: spawnobject='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='2', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[point_servercommand] id=62519 name='gameplay_srv_commands' origin=(-768 -6208 14.9286)
+
+[logic_auto] id=62521 name='' origin=(-832 -6208 16)
+  props: spawnflags='1'
+  io: OnMultiNewRound -> gameplay_srv_commands | Command | say *** Map made by V0idventure *** | 3 | -1
+  io: OnMultiNewRound -> metro_halfbridge_1 | Open |  | 0.02 | -1
+  io: OnMultiNewRound -> metro_halfbridge_2 | Open |  | 0.02 | -1
+  io: OnMultiNewRound -> #song5 | StopSound |  | 0 | -1
+  io: OnMultiNewRound -> #song4 | StopSound |  | 0 | -1
+  io: OnMultiNewRound -> #song3 | StopSound |  | 0 | -1
+  io: OnMultiNewRound -> #song2 | StopSound |  | 0 | -1
+  io: OnMultiNewRound -> #song1 | StopSound |  | 0 | -1
+  io: OnMultiNewRound -> zemetroworld_text | Display |  | 3 | -1
+  io: OnMapSpawn -> gameplay_srv_commands | Command | roundtime_new 1800 | 0 | -1
+
+[func_button] id=62547 name='' brush_center=(-634,-2240,-468)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Gate unlocks in 22 seconds. *** | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Fall Back! *** | 22 | -1
+  io: OnPressed -> gate_1 | Open |  | 22 | -1
+  io: OnPressed -> fade_fromblack_2,5 | Fade |  | 22 | -1
+
+[trigger_once] id=62580 name='' brush_center=(-896,-2816,-352)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** The train leaves soon. Hurry! *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Wait... It is broken? *** | 10 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Looks like we have to take a different path. *** | 15 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Backdoor opens in 5 seconds. *** | 20 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Go! *** | 25 | -1
+  io: OnTrigger -> gate_2 | Open |  | 25 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 25 | -1
+  io: OnTrigger -> afk_tp1 | Enable |  | 30 | -1
+
+[func_button] id=62633 name='' brush_center=(-800,-4540,-724)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Next gate opens in 25 seconds. *** | 0 | -1
+  io: OnPressed -> gate_3 | Open |  | 25 | -1
+  io: OnPressed -> fade_fromblack_2,5 | Fade |  | 25 | -1
+
+[trigger_once] id=62813 name='' brush_center=(1376,-5408,-720)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gate_4_l | Open |  | 0 | -1
+  io: OnTrigger -> gate_4_r | Open |  | 0 | -1
+
+[func_button] id=62862 name='' brush_center=(1118,-6000,-728)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** The large door opens in 20 seconds. *** | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Get inside the airlock! *** | 20 | -1
+  io: OnPressed -> gate_5a_l | Open |  | 20 | -1
+  io: OnPressed -> gate_5a_r | Open |  | 20 | -1
+
+[trigger_once] id=62968 name='' brush_center=(1600,-6080,-704)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Decontamination starts in 10 seconds! *** | 0 | -1
+  io: OnTrigger -> gate_5a_l | Close |  | 7 | -1
+  io: OnTrigger -> gate_5a_r | Close |  | 7 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** There has to be a way out of here. *** | 12 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Just keep searching... *** | 17 | -1
+  io: OnTrigger -> gate_5b_l | Open |  | 17 | -1
+  io: OnTrigger -> gate_5b_r | Open |  | 17 | -1
+  io: OnTrigger -> afk_tp2 | Enable |  | 17 | -1
+  io: OnTrigger -> gate_5a_l | Open |  | 23 | -1
+  io: OnTrigger -> gate_5a_r | Open |  | 23 | -1
+
+[trigger_once] id=64906 name='' brush_center=(1792,-6912,-960)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Get downstairs quick! *** | 20 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** That crate upstairs seems easier to defend! *** | 5 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** This gate will open in 25 seconds. *** | 0 | -1
+  io: OnTrigger -> gate_6_l | Open |  | 25 | -1
+  io: OnTrigger -> gate_6_r | Open |  | 25 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 25 | -1
+
+[func_button] id=64972 name='' brush_center=(1352,-7456,-984)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** The elevator leaves in 10 seconds! *** | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Get inside! *** | 1 | -1
+  io: OnPressed -> gate_7_l | Close |  | 10 | -1
+  io: OnPressed -> gate_7_r | Close |  | 10 | -1
+  io: OnPressed -> elevator_tp_1 | Enable |  | 15 | -1
+  io: OnPressed -> fade_toblack_2,5 | Fade |  | 12.5 | -1
+  io: OnPressed -> fade_fromblack_2,5 | Fade |  | 15 | -1
+
+[trigger_teleport] id=65017 name='elevator_tp_1' brush_center=(1472,-7552,-960)
+  props: target='elevator_dest_1', StartDisabled='1', spawnflags='1'
+
+[trigger_once] id=65137 name='' brush_center=(0,448,-1936)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** This is getting awkward... *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** How deep does this place get? *** | 1 | -1
+  io: OnTrigger -> #song1 | StopSound |  | 0.05 | -1
+  io: OnTrigger -> #song2 | PlaySound |  | 0.05 | -1
+  io: OnTrigger -> #song2 | Volume | 10 | 0 | -1
+  io: OnTrigger -> #song1 | Volume | 0 | 0 | -1
+  io: OnTrigger -> sewed | StartForward |  | 0 | -1
+  io: OnTrigger -> sewed | Stop |  | 40 | -1
+
+[func_button] id=65147 name='' brush_center=(756,1920,-1968)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** This door will open in 20 seconds. *** | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Fall back now! *** | 20 | -1
+  io: OnPressed -> gate_8 | Open |  | 20 | -1
+  io: OnPressed -> fade_fromblack_2,5 | Fade |  | 20 | -1
+  io: OnPressed -> afk_tp3 | Enable |  | 5 | -1
+
+[trigger_once] id=67127 name='' brush_center=(1280,2112,-1856)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Next door will take a while to open. *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Prepare defenses! *** | 2 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Make sure to check all 3 sides. *** | 15 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** RUN! *** | 40 | -1
+  io: OnTrigger -> gate_9 | Open |  | 40 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 40 | -1
+  io: OnTrigger -> afk_tp4 | Enable |  | 10 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** GET READY *** | 37 | -1
+
+[trigger_once] id=67207 name='' brush_center=(2560,3328,-2400)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Is this some sort of secret underground base? *** | 0 | -1
+
+[trigger_once] id=67272 name='' brush_center=(832,3200,-3680)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** What could they possibly be hiding down here? *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** STAY ON GRATES, ZMTP IN 9 SEC *** | 1 | -1
+  io: OnTrigger -> afk_tp6 | Enable |  | 10 | -1
+
+[func_button] id=67292 name='' brush_center=(1718,4544,-3984)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Next gate opens in 30 seconds. *** | 0 | -1
+  io: OnPressed -> gate_11 | Break |  | 30 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Do not let them climb up here! *** | 15 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Fall back! *** | 30 | -1
+  io: OnPressed -> fade_fromblack_2,5 | Fade |  | 30 | -1
+
+[trigger_once] id=67317 name='' brush_center=(1328,6736,-4096)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Go downstairs fast! *** | 25 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** It will break in 23 seconds! *** | 2 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** The box is blocking our path... *** | 0 | -1
+  io: OnTrigger -> box_1 | Break |  | 25 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 25 | -1
+
+[trigger_once] id=67337 name='' brush_center=(1088,5568,-5248)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Looks like we have no other choice. *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** The shield will turn off in 28 seconds! *** | 2 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Keep holding and check all sides! *** | 20 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Shield down! Destroy the reactor! *** | 30 | -1
+  io: OnTrigger -> reactor_shield | Break |  | 30 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** STAY AFTER THE BLUE LINE! *** | 5 | -1
+  io: OnTrigger -> afk_tp7_s | Enable |  | 30 | -1
+  io: OnTrigger -> afk_tp7_s | Disable |  | 30.05 | -1
+  io: OnTrigger -> anticamp3 | Enable |  | 29 | -1
+
+[func_breakable] id=67419 name='reactor_shield' brush_center=(1088,5312,-5248)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='2', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='1', disablereceiveshadows='0'
+
+[trigger_once] id=67558 name='trig_1' brush_center=(832,3648,-3968)
+  props: StartDisabled='1', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** FORGET THE ELEVATOR... *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** GET TO THE CRYSTAL! *** | 1 | -1
+
+[trigger_teleport] id=67572 name='crystal_tp_1' brush_center=(832,-832,-3840)
+  props: target='crystal_dest_1', StartDisabled='1', spawnflags='1', filtername='filter_blu'
+
+[trigger_once] id=69524 name='' brush_center=(832,3200,-2464)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** This lift thing leaves in 20 seconds. *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Get on the lift quick! *** | 15 | -1
+  io: OnTrigger -> lift_1 | StartForward |  | 20 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 20 | -1
+  io: OnTrigger -> afk_tp5 | Enable |  | 5 | -1
+  io: OnTrigger -> lift_barrier_zm | Enable |  | 20 | -1
+
+[func_door] id=74364 name='metro_gate1' brush_center=(4608,-6112,-3008)
+  props: wait='-1', unlocked_sentence='0', speed='50', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=78508 name='metro_gate5_breakable' brush_center=(4224,-4112,-3200)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='2', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=84250 name='metro_gate4' brush_center=(4608,-4464,-2880)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='1', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=84257 name='metro_gate3' brush_center=(4272,-4928,-2880)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='1', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=112968 name='metro_halfbridge_1' brush_center=(6848,-8448,-2672)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 180 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=113010 name='metro_halfbridge_2' brush_center=(7232,-8448,-2672)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=115622 name='' brush_center=(6656,-8712,-2176)
+  props: spawnobject='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='2', health='100', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=115630 name='' brush_center=(6920,-8864,-2176)
+  props: spawnobject='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='2', health='100', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=132657 name='metro_gate_final' brush_center=(4992,-9312,-2944)
+  props: wait='-1', unlocked_sentence='0', speed='50', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='1', dmg='99999', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_teleport] id=135625 name='' brush_center=(7040,-7680,-2760)
+  props: target='metro_falltp_2', StartDisabled='0', spawnflags='1'
+
+[func_breakable] id=135858 name='metro_gate2' brush_center=(4736,-5312,-3008)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='2', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_button] id=135882 name='' brush_center=(4596,-7130,-3034)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Where the hell are we? *** | 0 | -1
+  io: OnPressed -> metro_gate1 | Open |  | 0 | -1
+  io: OnPressed -> metro_halfbridge_1 | Open |  | 0 | -1
+  io: OnPressed -> metro_halfbridge_2 | Open |  | 0 | -1
+
+[trigger_once] id=136013 name='' brush_center=(4736,-5600,-2944)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Resist until something happens... *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** The passages have been unlocked! Step back! *** | 17 | -1
+  io: OnTrigger -> metro_gate2 | Break |  | 17 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 17 | -1
+  io: OnTrigger -> anticamp1 | Enable |  | 5 | -1
+  io: OnTrigger -> afk_tp7_s | Enable |  | 5 | -1
+
+[trigger_once] id=138815 name='' brush_center=(4384,-4928,-2880)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Vent will be dismounted in 20 seconds. *** | 0 | -1
+  io: OnTrigger -> metro_gate3 | Break |  | 20 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Keep going! *** | 20 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 20 | -1
+
+[trigger_once] id=138841 name='' brush_center=(4544,-4544,-2880)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Another one? Keep defending! *** | 0 | -1
+  io: OnTrigger -> metro_gate4 | Break |  | 15 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Some should stay and defend up here! *** | 15 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** That gate down below will take a bit to open. *** | 17 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 15 | -1
+  io: OnTrigger -> #song4 | PlaySound |  | 0.05 | -1
+  io: OnTrigger -> #song4 | Volume | 10 | 0 | -1
+
+[trigger_once] id=138865 name='' brush_center=(4224,-4224,-3200)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> metro_gate5 | Kill |  | 10 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Gate is open. Fall back! *** | 10 | -1
+  io: OnTrigger -> metro_gate5_breakable | Break |  | 10 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 10 | -1
+
+[trigger_hurt] id=138967 name='metro_gate6_hurt' brush_center=(4736,-3032,-2896)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', damagetype='256', damagemodel='0', damagecap='20', damage='2000'
+
+[trigger_teleport] id=138994 name='' brush_center=(4608,-3712,-2696)
+  props: target='metro_falltp_5', StartDisabled='0', spawnflags='1'
+
+[trigger_once] id=139007 name='' brush_center=(4608,-3264,-3136)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** DO NOT touch the electric fence!!! *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** It will turn off in 20 seconds. *** | 4 | -1
+  io: OnTrigger -> metro_gate6_hurt | Disable |  | 24 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Jump now! It's safe! *** | 24 | -1
+  io: OnTrigger -> metro_gate6_particle | Stop |  | 24 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 24 | -1
+  io: OnTrigger -> afk_tp8 | Enable |  | 10 | -1
+  io: OnTrigger -> pk_helper | Enable |  | 24 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** DO NOT touch the electric fence!!! *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** DO NOT touch the electric fence!!! *** | 0 | -1
+  io: OnTrigger -> metro_gate6_inviswall | Break |  | 24 | -1
+  io: OnTrigger -> fence_arrow | Enable |  | 24 | -1
+
+[trigger_once] id=139037 name='' brush_center=(4736,-2688,-2432)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Split up! We cannot let them overrun any side. *** | 2 | -1
+
+[func_breakable] id=139165 name='metro_gate7' brush_center=(4608,-3496,-2368)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=139190 name='' brush_center=(3968,-3328,-2304)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> metro_split_counter1 | Add | 1 | 0 | -1
+
+[math_counter] id=139196 name='metro_split_counter1' origin=(4736 -2144 -2528)
+  props: startvalue='0', StartDisabled='0', min='0', max='2'
+  io: OnHitMax -> gameplay_srv_commands | Command | say *** Both sides are ready. Barrier breaks in 27 seconds! *** | 0 | -1
+  io: OnHitMax -> gameplay_srv_commands | Command | say *** The 2 sides should fall back now! *** | 27 | -1
+  io: OnHitMax -> fade_fromblack_2,5 | Fade |  | 27 | -1
+  io: OnHitMax -> metro_gate6 | Kill |  | 5 | -1
+  io: OnHitMax -> metro_gate7 | Break |  | 27 | -1
+
+[trigger_once] id=139210 name='' brush_center=(5248,-3328,-2304)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> metro_split_counter1 | Add | 1 | 0 | -1
+
+[func_door] id=139224 name='metro_gate8a' brush_center=(4608,-4704,-2496)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=139245 name='' brush_center=(4672,-4544,-2464)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Resist for another 10 seconds. *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Get in! *** | 10 | -1
+  io: OnTrigger -> metro_gate8a | Open |  | 10 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 10 | -1
+
+[trigger_once] id=139279 name='' brush_center=(5760,-6400,-2528)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Facility doors will open in 25 seconds. *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Someone has to take the upper path!!! *** | 25 | -1
+  io: OnTrigger -> metro_gate9_l | Open |  | 25 | -1
+  io: OnTrigger -> metro_gate9_r | Open |  | 25 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Prepare defenses! *** | 2 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 25 | -1
+  io: OnTrigger -> afk_tp9 | Enable |  | 8 | -1
+
+[func_door] id=139288 name='metro_gate9_l' brush_center=(5792,-6624,-2560)
+  props: wait='-1', unlocked_sentence='0', speed='400', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', noise1='doors/vent_open3.wav', movedir='0 0 0', loopmovesound='0', locked_sentence='0', lip='0', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=139308 name='metro_gate9_r' brush_center=(5728,-6624,-2560)
+  props: wait='-1', unlocked_sentence='0', speed='400', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', noise1='doors/vent_open2.wav', movedir='180 0 0', loopmovesound='0', locked_sentence='0', lip='0', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=139475 name='metro_gate10_l' brush_center=(6368,-8512,-2560)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-0 90 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=139493 name='metro_gate10_r' brush_center=(6368,-8640,-2560)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-0 -90 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=139512 name='metro_gate10_ventcover' brush_center=(6656,-8696,-2176)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_button] id=139530 name='' brush_center=(5808,-8784,-2576)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Panel activated. Defend for a bit! *** | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Step back now! *** | 15 | -1
+  io: OnPressed -> metro_gate10_l | Open |  | 15 | -1
+  io: OnPressed -> metro_gate10_r | Open |  | 15 | -1
+  io: OnPressed -> metro_gate10_ventcover | Break |  | 17 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Upper crew needs to sneak into the control room. *** | 17 | -1
+  io: OnPressed -> fade_fromblack_2,5 | Fade |  | 15 | -1
+  io: OnPressed -> metro_barricade1 | Kill |  | 0 | -1
+  io: OnPressed -> metro_barricade2 | Kill |  | 0 | -1
+  io: OnPressed -> metro_barricade_bridge | Enable |  | 0 | -1
+
+[func_button] id=139558 name='' brush_center=(7128,-8664,-2328)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Metro bridge activated. *** | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Resist until its fully deployed! *** | 2 | -1
+  io: OnPressed -> metro_halfbridge_1 | Close |  | 15 | -1
+  io: OnPressed -> metro_halfbridge_2 | Close |  | 15 | -1
+  io: OnPressed -> metro_halfbridge_inviswall | Break |  | 15 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** Get ready to run! *** | 15 | -1
+  io: OnPressed -> fade_fromblack_2,5 | Fade |  | 15 | -1
+  io: OnPressed -> metro_gate_cr | Open |  | 18 | -1
+
+[func_breakable] id=139613 name='metro_halfbridge_inviswall' brush_center=(7040,-8192,-2400)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_door] id=139648 name='metro_gate11' brush_center=(8192,-6816,-2560)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=139669 name='' brush_center=(8192,-7040,-2512)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Door opens in 20 seconds. Defend! *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Go! Go! Go! *** | 20 | -1
+  io: OnTrigger -> metro_gate11 | Open |  | 20 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 20 | -1
+
+[trigger_push] id=139690 name='' brush_center=(7744,-8724,-2304)
+  props: StartDisabled='0', speed='700', spawnflags='1', pushdir='15 90 0', alternateticksfix='0'
+
+[trigger_once] id=139748 name='' brush_center=(8352,-6592,-2944)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> metro_halfbridge_1 | Open |  | 0 | -1
+  io: OnTrigger -> metro_halfbridge_2 | Open |  | 0 | -1
+
+[trigger_once] id=139763 name='' brush_center=(8192,-7168,-2944)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Do not slip into the water! *** | 0 | -1
+
+[func_door] id=139771 name='metro_gate13' brush_center=(7040,-8800,-2944)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=139796 name='' brush_center=(7040,-8576,-2944)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Defend this bridge! Next door opens soon. *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** Quick! Get inside! *** | 22 | -1
+  io: OnTrigger -> metro_gate13 | Open |  | 22 | -1
+  io: OnTrigger -> fade_fromblack_2,5 | Fade |  | 22 | -1
+  io: OnTrigger -> afk_tp10 | Enable |  | 10 | -1
+
+[func_button] id=139846 name='' brush_center=(7080,-10096,-2488)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** KILLSWITCH ACTIVATED, FALL BACK IN 27 SECONDS *** | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** RUN AWAY! *** | 27 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** THIS PLACE IS FALLING APART *** | 29 | -1
+  io: OnPressed -> metro_lb_inviswall | Break |  | 27 | -1
+  io: OnPressed -> metro_londonbarrier | Kill |  | 27 | -1
+  io: OnPressed -> metro_end_arrow1 | Enable |  | 27 | -1
+  io: OnPressed -> fade_fromblack_2,5 | Fade |  | 27 | -1
+  io: OnPressed -> shake_1 | StartShake |  | 27 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** GET UP HERE BEFORE COUNTDOWN ENDS *** | 2 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** OR YOU GET TELEPORTED TO ZOMBIES *** | 3 | -1
+  io: OnPressed -> anticamp2 | Enable |  | 26 | -1
+  io: OnPressed -> afk_tp11 | Enable |  | 26.95 | -1
+  io: OnPressed -> afk_tp11 | Disable |  | 27 | -1
+  io: OnPressed -> zmroom_2_gate | Break |  | 37 | -1
+  io: OnPressed -> #song5 | PlaySound |  | 0.05 | -1
+  io: OnPressed -> #song4 | StopSound |  | 0.05 | -1
+  io: OnPressed -> #song5 | Volume | 10 | 0 | -1
+  io: OnPressed -> #song4 | Volume | 0 | 0 | -1
+  io: OnPressed -> anticamp2 | Disable |  | 37 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** GET READY TO DROP DOWN AND RUN *** | 22 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** GET READY TO DROP DOWN AND RUN *** | 22 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** GET READY TO DROP DOWN AND RUN *** | 22 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** GET READY TO DROP DOWN AND RUN *** | 22 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** GET READY TO DROP DOWN AND RUN *** | 22 | -1
+  io: OnPressed -> thing_that_stops_the_fucking_zombie_exploit | Enable |  | 26 | -1
+  io: OnPressed -> metro_end_arrow2 | Disable |  | 27 | -1
+  io: OnPressed -> metro_end_arrow3 | Enable |  | 27 | -1
+
+[func_door] id=142804 name='metro_gate14' brush_center=(5536,-7808,-2944)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=142827 name='' brush_center=(5824,-7808,-2944)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> metro_gate14 | Open |  | 0 | -1
+
+[trigger_once] id=142837 name='' brush_center=(4992,-9152,-2912)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** EMERGENCY ELEVATOR HAS BEEN CALLED *** | 0 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** THIS IS OUR FINAL DEFENSE *** | 2 | -1
+  io: OnTrigger -> metro_gate_final | Open |  | 25 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** GET INSIDE! *** | 26 | -1
+  io: OnTrigger -> metro_gate_final | Close |  | 37 | -1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** THE DOOR IS CLOSING *** | 37 | -1
+  io: OnTrigger -> nuke | Enable |  | 45 | -1
+  io: OnTrigger -> fade_fromwhite_5 | Fade |  | 45 | -1
+  io: OnTrigger -> nuke2 | Enable |  | 45 | -1
+  io: OnTrigger -> afk_tp11 | Enable |  | 45 | -1
+  io: OnTrigger -> shake_1 | StartShake |  | 0 | -1
+  io: OnTrigger -> shake_1 | StartShake |  | 15 | -1
+  io: OnTrigger -> shake_1 | StartShake |  | 35 | -1
+  io: OnTrigger -> s2_winroom_tele | Enable |  | 40 | -1
+
+[func_breakable] id=142952 name='metro_lb_inviswall' brush_center=(6416,-7792,-2896)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_teleport] id=143000 name='' brush_center=(7040,-7680,-3064)
+  props: target='metro_falltp_3', StartDisabled='0', spawnflags='1'
+
+[func_door] id=146397 name='metro_gate_cr' brush_center=(7744,-8736,-2304)
+  props: wait='-1', unlocked_sentence='0', speed='100', spawnpos='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='-90 0 0', loopmovesound='0', locked_sentence='0', lip='2', ignoredebris='0', health='0', forceclosed='0', dmg='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=146638 name='s1_win_trig' brush_center=(1536,-1472,-4000)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> tsnottheend_text | Display |  | 0 | -1
+  io: OnTrigger -> #song3 | StopSound |  | 3 | -1
+  io: OnTrigger -> #song3 | Volume | 0 | 0 | -1
+  io: OnTrigger -> s1_win_relay | Trigger |  | 5 | -1
+
+[game_text] id=146648 name='tsnottheend_text' origin=(1304 -1224 -3848)
+  props: y='0.75', x='-1', spawnflags='1', message='THIS IS NOT THE END', holdtime='0.2', fxtime='3', fadeout='2.6', fadein='0.2', effect='2', color2='240 0 0', color='0 0 0', channel='1'
+
+[trigger_teleport] id=146694 name='' brush_center=(832,704,-4640)
+  props: target='crystal_pit_tp', StartDisabled='0', spawnflags='1'
+
+[trigger_teleport] id=146784 name='' brush_center=(5696,-5824,-2736)
+  props: target='metro_falltp_1', StartDisabled='0', spawnflags='1'
+
+[trigger_teleport] id=146921 name='' brush_center=(4992,-8832,-3360)
+  props: target='metro_falltp_4', StartDisabled='0', spawnflags='1'
+
+[trigger_teleport] id=146967 name='' brush_center=(192,-4416,-992)
+  props: target='falltp_1', StartDisabled='0', spawnflags='1'
+
+[game_text] id=150624 name='zemetroworld_text' origin=(-896 -6272 16)
+  props: y='0.75', x='-1', spawnflags='1', message='-= Metro World =-', holdtime='1.2', fxtime='0.25', fadeout='3', fadein='1.5', effect='0', color2='0 0 0', color='0 255 255', channel='1'
+
+[trigger_once] id=150647 name='' brush_center=(0,-3040,128)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> #song1 | PlaySound |  | 0.05 | -1
+  io: OnTrigger -> #song1 | Volume | 10 | 0 | -1
+
+[func_breakable] id=160809 name='zombieroom_glass' brush_center=(1376,3136,-3712)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_push] id=161460 name='trig_2' brush_center=(832,3648,-3968)
+  props: StartDisabled='1', speed='1000', spawnflags='1', pushdir='0 270 0', alternateticksfix='0'
+
+[func_breakable] id=127077 name='zmroom_2_gate' brush_center=(7192,-9728,-2944)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_teleport] id=175064 name='afk_tp2' brush_center=(416,-3680,-512)
+  props: target='afk_dest_2', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=175151 name='afk_tp3' brush_center=(1952,-6320,-768)
+  props: target='elevator_dest_1', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=175226 name='afk_tp4' brush_center=(128,896,-1920)
+  props: target='afk_dest_3', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=175284 name='afk_tp5' brush_center=(1472,2048,-2016)
+  props: target='afk_dest_4', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=175363 name='afk_tp6' brush_center=(1696,2752,-2296)
+  props: target='afk_dest_5', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=175419 name='afk_tp7_s' brush_center=(1024,4800,-4480)
+  props: target='zombieroom_dest', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=175560 name='anticamp1' brush_center=(832,2304,-4480)
+  props: target='zombieroom_dest', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=175627 name='afk_tp8' brush_center=(4592,-5808,-2880)
+  props: target='afk_dest_6', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=175705 name='afk_tp9' brush_center=(4608,-3360,-2688)
+  props: target='afk_dest_7', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=175793 name='afk_tp10' brush_center=(6656,-6824,-2560)
+  props: target='metro_falltp_3', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=175966 name='afk_tp11' brush_center=(7552,-8672,-2800)
+  props: target='zmroom_2_dest', StartDisabled='1', spawnflags='1'
+
+[trigger_hurt] id=176023 name='nuke' brush_center=(5856,-8608,-2880)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='128', damagemodel='0', damagecap='999999', damage='999999'
+
+[trigger_hurt] id=176557 name='anticamp2' brush_center=(8192,-7360,-2952)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='999999', damage='999999'
+
+[trigger_hurt] id=180197 name='nuke2' brush_center=(7040,-9760,-2624)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='999999', damage='999999'
+
+[trigger_teleport] id=194751 name='anticamp3' brush_center=(1024,4464,-4224)
+  props: target='zombieroom_dest', StartDisabled='1', spawnflags='1', filtername='filter_red'
+
+[trigger_push] id=224793 name='' brush_center=(7296,-10008,-2592)
+  props: StartDisabled='0', speed='7000', spawnflags='0', pushdir='90 0 0', filtername='filter_red', alternateticksfix='0'
+
+[trigger_push] id=224810 name='' brush_center=(6784,-9728,-2624)
+  props: StartDisabled='0', speed='7000', spawnflags='0', pushdir='90 0 0', filtername='filter_red', alternateticksfix='0'
+
+[func_breakable] id=228042 name='metro_gate6_inviswall' brush_center=(4736,-3032,-3024)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[math_counter] id=231516 name='stage_counter' origin=(-936 -6472 8)
+  props: startvalue='1', StartDisabled='0', min='1', max='2'
+  io: OnGetValue -> stage_case | InValue |  | 0 | -1
+
+[logic_auto] id=231530 name='' origin=(-952 -6472 8)
+  props: spawnflags='1'
+  io: OnMapSpawn -> map_initpermentities | FireUser1 |  | 0 | 1
+  io: OnMapSpawn -> stage_counter | GetValue |  | 0.02 | 1
+
+[info_target] id=231540 name='map_initpermentities' origin=(-952 -6488 8)
+  props: spawnflags='0'
+  io: OnUser1 -> template_permentitiies | ForceSpawn |  | 0 | 1
+  io: OnUser1 -> stage_counter | AddOutput | classname info_target | 0.03 | 1
+  io: OnUser1 -> !self | Kill |  | 0.06 | 1
+
+[point_template] id=231550 name='template_permentitiies' origin=(-920 -6472 8)
+  props: Template01='stage_counter', spawnflags='2'
+
+[logic_case] id=231587 name='stage_case' origin=(-952 -6456 8)
+  props: Case02='2', Case01='1'
+  io: OnCase01 -> s1_relay | Trigger |  | 0 | 1
+  io: OnCase02 -> s2_relay | Trigger |  | 0 | 1
+
+[logic_relay] id=231596 name='s1_relay' origin=(-952 -6424 8)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnTrigger -> spawn_tp_blu | AddOutput | target spawn | 0 | 1
+  io: OnTrigger -> spawn_tp_red | AddOutput | target spawn | 0 | 1
+  io: OnTrigger -> spawn_tp_blu | Enable |  | 10 | 1
+  io: OnTrigger -> spawn_tp_red | Enable |  | 22 | 1
+  io: OnTrigger -> s2_win_trig | Kill |  | 0 | 1
+  io: OnTrigger -> spawn_stagedisplay | AddOutput | message STAGE 1 | 0 | 1
+
+[logic_relay] id=231605 name='s2_relay' origin=(-952 -6424 24)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnTrigger -> spawn_tp_blu | AddOutput | target metro_spawn | 0 | 1
+  io: OnTrigger -> spawn_tp_red | AddOutput | target metro_spawn | 0 | 1
+  io: OnTrigger -> spawn_tp_red | Enable |  | 22 | 1
+  io: OnTrigger -> spawn_tp_blu | Enable |  | 10 | 1
+  io: OnTrigger -> s1_win_trig | Kill |  | 0 | 1
+  io: OnTrigger -> spawn_stagedisplay | AddOutput | message STAGE 2 | 0 | 1
+
+[logic_relay] id=231635 name='s1_win_relay' origin=(1288 -1224 -3848)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnTrigger -> stage_counter | SetValue | 2 | 0 | 1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** STAGE 1 BEATEN *** | 0 | 1
+  io: OnTrigger -> the_other_other_nuke | Enable |  | 0 | -1
+
+[trigger_teleport] id=231837 name='spawn_tp_blu' brush_center=(-1712,-4992,128)
+  props: StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=231861 name='spawn_tp_red' brush_center=(-2128,-4992,128)
+  props: StartDisabled='1', spawnflags='1'
+
+[func_button] id=232251 name='s1_button' brush_center=(-3112,-5076,56)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1536', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 90 0', locked_sound='0', locked_sentence='0', lip='1', health='0', disablereceiveshadows='0'
+  io: OnPressed -> stalemate | RoundWin |  | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** ADMIN SWITCHED TO STAGE 1 *** | 0 | -1
+  io: OnPressed -> stage_counter | SetValue | 1 | 0 | -1
+  io: OnPressed -> s2_button | Lock |  | 0 | -1
+  io: OnPressed -> s1_button | Lock |  | 0.03 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** ADMIN SWITCHED TO STAGE 1 *** | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** ADMIN SWITCHED TO STAGE 1 *** | 0 | -1
+  io: OnPressed -> spawn_stagedisplay | AddOutput | message STAGE 1 | 0 | -1
+
+[func_button] id=232360 name='s2_button' brush_center=(-3032,-5076,56)
+  props: wait='-1', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1536', sounds='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 90 0', locked_sound='0', locked_sentence='0', lip='1', health='0', disablereceiveshadows='0'
+  io: OnPressed -> gameplay_srv_commands | Command | say *** ADMIN SWITCHED TO STAGE 2 *** | 0 | -1
+  io: OnPressed -> stage_counter | SetValue | 2 | 0 | -1
+  io: OnPressed -> s1_button | Lock |  | 0 | -1
+  io: OnPressed -> s2_button | Lock |  | 0.03 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** ADMIN SWITCHED TO STAGE 2 *** | 0 | -1
+  io: OnPressed -> gameplay_srv_commands | Command | say *** ADMIN SWITCHED TO STAGE 2 *** | 0 | -1
+  io: OnPressed -> stalemate | RoundWin |  | 0 | -1
+  io: OnPressed -> spawn_stagedisplay | AddOutput | message STAGE 2 | 0 | -1
+
+[trigger_teleport] id=232491 name='s2_winroom_tele' brush_center=(4992,-9472,-2880)
+  props: target='s2_winroom_dest', StartDisabled='1', spawnflags='1', filtername='filter_blu'
+
+[trigger_once] id=232571 name='s2_win_trig' brush_center=(5056,-12288,-2944)
+  props: StartDisabled='0', spawnflags='1', filtername='filter_blu'
+  io: OnTrigger -> s2_win_relay | Trigger |  | 0 | -1
+
+[logic_relay] id=235932 name='s2_win_relay' origin=(4936 -12104 -2760)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** STAGE 2 BEATEN *** | 0 | 1
+  io: OnTrigger -> stage_counter | SetValue | 1 | 0 | 1
+  io: OnTrigger -> gameplay_srv_commands | Command | say *** GG *** | 3 | 1
+  io: OnTrigger -> the_other_nuke | Enable |  | 3 | -1
+
+[trigger_hurt] id=279748 name='the_other_other_nuke' brush_center=(1304,2936,-4512)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='999999', damage='999999'
+
+[trigger_teleport] id=283538 name='lift_barrier_zm' brush_center=(832,3200,-2464)
+  props: target='bru', StartDisabled='1', spawnflags='1', filtername='filter_red'
+
+[trigger_hurt] id=288072 name='the_other_nuke' brush_center=(6760,-6736,-2680)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='999999', damage='999999'
