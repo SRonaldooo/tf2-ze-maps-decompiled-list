@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "generated_by": "scripts/analyze_vmf.py",
   "map_count": 1,
   "maps": [
@@ -10,6 +10,11 @@
       "entity_count": 2212,
       "relevant_entity_count": 175,
       "connection_count": 316,
+      "source_size_bytes": 4600574,
+      "source_sha256": "c20e0f2e8cd48ffe7a9e30dd71867c385b68a92174d63ed1d5e2f2e2c879dc7c",
+      "provenance": {
+        "type": "vmf"
+      },
       "class_counts": {
         "ambient_generic": 5,
         "env_fade": 4,

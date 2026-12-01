@@ -1,8 +1,15 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "map_id": "ze_metro_world_v1_2_tf2_d",
   "map_name": "ze_metro_world_v1_2_tf2_d",
   "source_file": "ze_metro_world_v1_2_tf2_d.vmf",
+  "source_integrity": {
+    "size_bytes": 4600574,
+    "sha256": "c20e0f2e8cd48ffe7a9e30dd71867c385b68a92174d63ed1d5e2f2e2c879dc7c"
+  },
+  "provenance": {
+    "type": "vmf"
+  },
   "extraction": {
     "tool": "scripts/analyze_vmf.py",
     "parser": "Python standard-library KeyValues parser"
