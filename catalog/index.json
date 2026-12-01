@@ -1,8 +1,36 @@
 {
   "schema_version": 2,
   "generated_by": "scripts/analyze_vmf.py",
-  "map_count": 3,
+  "map_count": 4,
   "maps": [
+    {
+      "map_id": "ze_666_crazy_escape_v2_d",
+      "map_name": "ze_666_crazy_escape_v2_d",
+      "source_file": "ze_666_crazy_escape_v2_d.vmf",
+      "entity_count": 191,
+      "relevant_entity_count": 0,
+      "connection_count": 0,
+      "source_size_bytes": 1010411,
+      "source_sha256": "2e02d708575e9261149576b78af15db4e0114475107d080ee1e319d1883d6d7b",
+      "provenance": {
+        "type": "vmf"
+      },
+      "class_counts": {
+        "env_cubemap": 2,
+        "func_detail": 115,
+        "prop_static": 74
+      },
+      "server_command_count": 0,
+      "client_command_count": 0,
+      "unclassified_command_count": 0,
+      "timer_count": 0,
+      "stage_logic_count": 0,
+      "outputs": {
+        "logic": "logic/ze_666_crazy_escape_v2_d_logic.txt",
+        "json": "data/ze_666_crazy_escape_v2_d.json",
+        "report": "reports/ze_666_crazy_escape_v2_d.md"
+      }
+    },
     {
       "map_id": "ze_ascension_v6b",
       "map_name": "ze_ascension_v6b",

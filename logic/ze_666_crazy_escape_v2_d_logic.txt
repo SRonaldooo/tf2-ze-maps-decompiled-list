@@ -1,0 +1,16 @@
+=== ZE MAP LOGIC: ze_666_crazy_escape_v2_d ===
+Source: ze_666_crazy_escape_v2_d.vmf
+Entities: 191 total; 0 relevant; 0 I/O connections
+SPAWNS: none detected
+
+ENTITY CLASS COUNTS:
+  func_detail: 115
+  prop_static: 74
+  env_cubemap: 2
+
+SERVER COMMAND OUTPUTS:
+  none detected
+
+INTEGRITY HINTS:
+  Output targets not matched to a targetname: 0
+  Treat unmatched targets as review hints; some Source special targets and map conventions are not represented as targetnames.

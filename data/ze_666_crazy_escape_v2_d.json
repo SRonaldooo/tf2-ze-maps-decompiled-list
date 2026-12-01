@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "map_id": "ze_666_crazy_escape_v2_d",
+  "map_name": "ze_666_crazy_escape_v2_d",
+  "source_file": "ze_666_crazy_escape_v2_d.vmf",
+  "source_integrity": {
+    "size_bytes": 1010411,
+    "sha256": "2e02d708575e9261149576b78af15db4e0114475107d080ee1e319d1883d6d7b"
+  },
+  "provenance": {
+    "type": "vmf"
+  },
+  "extraction": {
+    "tool": "scripts/analyze_vmf.py",
+    "parser": "Python standard-library KeyValues parser"
+  },
+  "stats": {
+    "entity_count": 191,
+    "relevant_entity_count": 0,
+    "connection_count": 0,
+    "class_counts": {
+      "env_cubemap": 2,
+      "func_detail": 115,
+      "prop_static": 74
+    },
+    "spawn_counts": {}
+  },
+  "systems": {
+    "round_timers": [],
+    "team_filters": [],
+    "teleports": [],
+    "push_triggers": [],
+    "hurt_triggers": [],
+    "stage_logic": [],
+    "command_outputs": [],
+    "server_commands": [],
+    "client_commands": [],
+    "unclassified_commands": [],
+    "timer_related_commands": [],
+    "stage_related_commands": []
+  },
+  "integrity_hints": {
+    "unresolved_output_targets": [],
+    "unresolved_output_target_count": 0
+  },
+  "entities": [],
+  "warnings": [
+    "VMF data describes map-authored entities; it does not prove their in-game runtime behavior.",
+    "A BSP-decompiled VMF may omit editor-only entities consumed by VBSP."
+  ]
+}
