@@ -1972,813 +1972,1852 @@
         ]
       }
     ],
-    "server_commands": [
+    "command_outputs": [
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Elevator arrives in 15 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** It is here! ***",
         "delay": 14.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_breakable",
         "event": "OnBreak",
         "command": "say *** !? ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_breakable",
         "event": "OnBreak",
         "command": "say *** RUN BACK TO THE LIFT! ***",
         "delay": 1.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_breakable",
         "event": "OnBreak",
         "command": "say *** RUN BACK TO THE LIFT! ***",
         "delay": 1.5,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_breakable",
         "event": "OnBreak",
         "command": "say *** RUN BACK TO THE LIFT! ***",
         "delay": 2.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_breakable",
         "event": "OnBreak",
         "command": "say *** DESTRUCTION IN 80 SECONDS ***",
         "delay": 5.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_breakable",
         "event": "OnBreak",
         "command": "say *** DESTRUCTION IN 60 SECONDS ***",
         "delay": 25.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_breakable",
         "event": "OnBreak",
         "command": "say *** DESTRUCTION IN 40 SECONDS ***",
         "delay": 45.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_breakable",
         "event": "OnBreak",
         "command": "say *** DESTRUCTION IN 20 SECONDS ***",
         "delay": 65.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_breakable",
         "event": "OnBreak",
         "command": "say *** ZOMBIES INCOMING IN 10 SECONDS ***",
         "delay": 35.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_breakable",
         "event": "OnBreak",
         "command": "say *** GET ON THE METAL GRATE NOW! ***",
         "delay": 75.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "logic_auto",
         "event": "OnMultiNewRound",
         "command": "say *** Map made by V0idventure ***",
         "delay": 3.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "logic_auto",
         "event": "OnMapSpawn",
         "command": "roundtime_new 1800",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Gate unlocks in 22 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Fall Back! ***",
         "delay": 22.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** The train leaves soon. Hurry! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Wait... It is broken? ***",
         "delay": 10.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Looks like we have to take a different path. ***",
         "delay": 15.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Backdoor opens in 5 seconds. ***",
         "delay": 20.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Go! ***",
         "delay": 25.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Next gate opens in 25 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** The large door opens in 20 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Get inside the airlock! ***",
         "delay": 20.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Decontamination starts in 10 seconds! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** There has to be a way out of here. ***",
         "delay": 12.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Just keep searching... ***",
         "delay": 17.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Get downstairs quick! ***",
         "delay": 20.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** That crate upstairs seems easier to defend! ***",
         "delay": 5.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** This gate will open in 25 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** The elevator leaves in 10 seconds! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Get inside! ***",
         "delay": 1.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** This is getting awkward... ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** How deep does this place get? ***",
         "delay": 1.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** This door will open in 20 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Fall back now! ***",
         "delay": 20.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Next door will take a while to open. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Prepare defenses! ***",
         "delay": 2.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Make sure to check all 3 sides. ***",
         "delay": 15.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** RUN! ***",
         "delay": 40.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** GET READY ***",
         "delay": 37.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Is this some sort of secret underground base? ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** What could they possibly be hiding down here? ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** STAY ON GRATES, ZMTP IN 9 SEC ***",
         "delay": 1.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Next gate opens in 30 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Do not let them climb up here! ***",
         "delay": 15.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Fall back! ***",
         "delay": 30.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Go downstairs fast! ***",
         "delay": 25.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** It will break in 23 seconds! ***",
         "delay": 2.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** The box is blocking our path... ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Looks like we have no other choice. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** The shield will turn off in 28 seconds! ***",
         "delay": 2.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Keep holding and check all sides! ***",
         "delay": 20.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Shield down! Destroy the reactor! ***",
         "delay": 30.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** STAY AFTER THE BLUE LINE! ***",
         "delay": 5.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trig_1",
         "event": "OnTrigger",
         "command": "say *** FORGET THE ELEVATOR... ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trig_1",
         "event": "OnTrigger",
         "command": "say *** GET TO THE CRYSTAL! ***",
         "delay": 1.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** This lift thing leaves in 20 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Get on the lift quick! ***",
         "delay": 15.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Where the hell are we? ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Resist until something happens... ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** The passages have been unlocked! Step back! ***",
         "delay": 17.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Vent will be dismounted in 20 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Keep going! ***",
         "delay": 20.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Another one? Keep defending! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Some should stay and defend up here! ***",
         "delay": 15.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** That gate down below will take a bit to open. ***",
         "delay": 17.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Gate is open. Fall back! ***",
         "delay": 10.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** DO NOT touch the electric fence!!! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** It will turn off in 20 seconds. ***",
         "delay": 4.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Jump now! It's safe! ***",
         "delay": 24.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** DO NOT touch the electric fence!!! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** DO NOT touch the electric fence!!! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Split up! We cannot let them overrun any side. ***",
         "delay": 2.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "metro_split_counter1",
         "event": "OnHitMax",
         "command": "say *** Both sides are ready. Barrier breaks in 27 seconds! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "metro_split_counter1",
         "event": "OnHitMax",
         "command": "say *** The 2 sides should fall back now! ***",
         "delay": 27.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Resist for another 10 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Get in! ***",
         "delay": 10.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Facility doors will open in 25 seconds. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Someone has to take the upper path!!! ***",
         "delay": 25.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Prepare defenses! ***",
         "delay": 2.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Panel activated. Defend for a bit! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Step back now! ***",
         "delay": 15.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Upper crew needs to sneak into the control room. ***",
         "delay": 17.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Metro bridge activated. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Resist until its fully deployed! ***",
         "delay": 2.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** Get ready to run! ***",
         "delay": 15.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Door opens in 20 seconds. Defend! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Go! Go! Go! ***",
         "delay": 20.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Do not slip into the water! ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Defend this bridge! Next door opens soon. ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** Quick! Get inside! ***",
         "delay": 22.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** KILLSWITCH ACTIVATED, FALL BACK IN 27 SECONDS ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** RUN AWAY! ***",
         "delay": 27.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** THIS PLACE IS FALLING APART ***",
         "delay": 29.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** GET UP HERE BEFORE COUNTDOWN ENDS ***",
         "delay": 2.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** OR YOU GET TELEPORTED TO ZOMBIES ***",
         "delay": 3.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** GET READY TO DROP DOWN AND RUN ***",
         "delay": 22.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** GET READY TO DROP DOWN AND RUN ***",
         "delay": 22.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** GET READY TO DROP DOWN AND RUN ***",
         "delay": 22.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** GET READY TO DROP DOWN AND RUN ***",
         "delay": 22.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "func_button",
         "event": "OnPressed",
         "command": "say *** GET READY TO DROP DOWN AND RUN ***",
         "delay": 22.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** EMERGENCY ELEVATOR HAS BEEN CALLED ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** THIS IS OUR FINAL DEFENSE ***",
         "delay": 2.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** GET INSIDE! ***",
         "delay": 26.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "trigger_once",
         "event": "OnTrigger",
         "command": "say *** THE DOOR IS CLOSING ***",
         "delay": 37.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "s1_win_relay",
         "event": "OnTrigger",
         "command": "say *** STAGE 1 BEATEN ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "s1_button",
         "event": "OnPressed",
         "command": "say *** ADMIN SWITCHED TO STAGE 1 ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "s1_button",
         "event": "OnPressed",
         "command": "say *** ADMIN SWITCHED TO STAGE 1 ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "s1_button",
         "event": "OnPressed",
         "command": "say *** ADMIN SWITCHED TO STAGE 1 ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "s2_button",
         "event": "OnPressed",
         "command": "say *** ADMIN SWITCHED TO STAGE 2 ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "s2_button",
         "event": "OnPressed",
         "command": "say *** ADMIN SWITCHED TO STAGE 2 ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "s2_button",
         "event": "OnPressed",
         "command": "say *** ADMIN SWITCHED TO STAGE 2 ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "s2_win_relay",
         "event": "OnTrigger",
         "command": "say *** STAGE 2 BEATEN ***",
         "delay": 0.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       },
       {
         "source": "s2_win_relay",
         "event": "OnTrigger",
         "command": "say *** GG ***",
         "delay": 3.0,
-        "target": "gameplay_srv_commands"
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
       }
     ],
+    "server_commands": [
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Elevator arrives in 15 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** It is here! ***",
+        "delay": 14.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_breakable",
+        "event": "OnBreak",
+        "command": "say *** !? ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_breakable",
+        "event": "OnBreak",
+        "command": "say *** RUN BACK TO THE LIFT! ***",
+        "delay": 1.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_breakable",
+        "event": "OnBreak",
+        "command": "say *** RUN BACK TO THE LIFT! ***",
+        "delay": 1.5,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_breakable",
+        "event": "OnBreak",
+        "command": "say *** RUN BACK TO THE LIFT! ***",
+        "delay": 2.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_breakable",
+        "event": "OnBreak",
+        "command": "say *** DESTRUCTION IN 80 SECONDS ***",
+        "delay": 5.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_breakable",
+        "event": "OnBreak",
+        "command": "say *** DESTRUCTION IN 60 SECONDS ***",
+        "delay": 25.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_breakable",
+        "event": "OnBreak",
+        "command": "say *** DESTRUCTION IN 40 SECONDS ***",
+        "delay": 45.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_breakable",
+        "event": "OnBreak",
+        "command": "say *** DESTRUCTION IN 20 SECONDS ***",
+        "delay": 65.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_breakable",
+        "event": "OnBreak",
+        "command": "say *** ZOMBIES INCOMING IN 10 SECONDS ***",
+        "delay": 35.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_breakable",
+        "event": "OnBreak",
+        "command": "say *** GET ON THE METAL GRATE NOW! ***",
+        "delay": 75.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "logic_auto",
+        "event": "OnMultiNewRound",
+        "command": "say *** Map made by V0idventure ***",
+        "delay": 3.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "logic_auto",
+        "event": "OnMapSpawn",
+        "command": "roundtime_new 1800",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Gate unlocks in 22 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Fall Back! ***",
+        "delay": 22.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** The train leaves soon. Hurry! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Wait... It is broken? ***",
+        "delay": 10.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Looks like we have to take a different path. ***",
+        "delay": 15.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Backdoor opens in 5 seconds. ***",
+        "delay": 20.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Go! ***",
+        "delay": 25.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Next gate opens in 25 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** The large door opens in 20 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Get inside the airlock! ***",
+        "delay": 20.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Decontamination starts in 10 seconds! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** There has to be a way out of here. ***",
+        "delay": 12.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Just keep searching... ***",
+        "delay": 17.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Get downstairs quick! ***",
+        "delay": 20.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** That crate upstairs seems easier to defend! ***",
+        "delay": 5.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** This gate will open in 25 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** The elevator leaves in 10 seconds! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Get inside! ***",
+        "delay": 1.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** This is getting awkward... ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** How deep does this place get? ***",
+        "delay": 1.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** This door will open in 20 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Fall back now! ***",
+        "delay": 20.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Next door will take a while to open. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Prepare defenses! ***",
+        "delay": 2.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Make sure to check all 3 sides. ***",
+        "delay": 15.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** RUN! ***",
+        "delay": 40.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** GET READY ***",
+        "delay": 37.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Is this some sort of secret underground base? ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** What could they possibly be hiding down here? ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** STAY ON GRATES, ZMTP IN 9 SEC ***",
+        "delay": 1.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Next gate opens in 30 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Do not let them climb up here! ***",
+        "delay": 15.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Fall back! ***",
+        "delay": 30.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Go downstairs fast! ***",
+        "delay": 25.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** It will break in 23 seconds! ***",
+        "delay": 2.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** The box is blocking our path... ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Looks like we have no other choice. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** The shield will turn off in 28 seconds! ***",
+        "delay": 2.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Keep holding and check all sides! ***",
+        "delay": 20.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Shield down! Destroy the reactor! ***",
+        "delay": 30.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** STAY AFTER THE BLUE LINE! ***",
+        "delay": 5.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trig_1",
+        "event": "OnTrigger",
+        "command": "say *** FORGET THE ELEVATOR... ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trig_1",
+        "event": "OnTrigger",
+        "command": "say *** GET TO THE CRYSTAL! ***",
+        "delay": 1.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** This lift thing leaves in 20 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Get on the lift quick! ***",
+        "delay": 15.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Where the hell are we? ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Resist until something happens... ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** The passages have been unlocked! Step back! ***",
+        "delay": 17.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Vent will be dismounted in 20 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Keep going! ***",
+        "delay": 20.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Another one? Keep defending! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Some should stay and defend up here! ***",
+        "delay": 15.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** That gate down below will take a bit to open. ***",
+        "delay": 17.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Gate is open. Fall back! ***",
+        "delay": 10.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** DO NOT touch the electric fence!!! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** It will turn off in 20 seconds. ***",
+        "delay": 4.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Jump now! It's safe! ***",
+        "delay": 24.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** DO NOT touch the electric fence!!! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** DO NOT touch the electric fence!!! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Split up! We cannot let them overrun any side. ***",
+        "delay": 2.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "metro_split_counter1",
+        "event": "OnHitMax",
+        "command": "say *** Both sides are ready. Barrier breaks in 27 seconds! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "metro_split_counter1",
+        "event": "OnHitMax",
+        "command": "say *** The 2 sides should fall back now! ***",
+        "delay": 27.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Resist for another 10 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Get in! ***",
+        "delay": 10.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Facility doors will open in 25 seconds. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Someone has to take the upper path!!! ***",
+        "delay": 25.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Prepare defenses! ***",
+        "delay": 2.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Panel activated. Defend for a bit! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Step back now! ***",
+        "delay": 15.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Upper crew needs to sneak into the control room. ***",
+        "delay": 17.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Metro bridge activated. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Resist until its fully deployed! ***",
+        "delay": 2.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** Get ready to run! ***",
+        "delay": 15.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Door opens in 20 seconds. Defend! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Go! Go! Go! ***",
+        "delay": 20.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Do not slip into the water! ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Defend this bridge! Next door opens soon. ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** Quick! Get inside! ***",
+        "delay": 22.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** KILLSWITCH ACTIVATED, FALL BACK IN 27 SECONDS ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** RUN AWAY! ***",
+        "delay": 27.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** THIS PLACE IS FALLING APART ***",
+        "delay": 29.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** GET UP HERE BEFORE COUNTDOWN ENDS ***",
+        "delay": 2.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** OR YOU GET TELEPORTED TO ZOMBIES ***",
+        "delay": 3.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** GET READY TO DROP DOWN AND RUN ***",
+        "delay": 22.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** GET READY TO DROP DOWN AND RUN ***",
+        "delay": 22.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** GET READY TO DROP DOWN AND RUN ***",
+        "delay": 22.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** GET READY TO DROP DOWN AND RUN ***",
+        "delay": 22.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "func_button",
+        "event": "OnPressed",
+        "command": "say *** GET READY TO DROP DOWN AND RUN ***",
+        "delay": 22.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** EMERGENCY ELEVATOR HAS BEEN CALLED ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** THIS IS OUR FINAL DEFENSE ***",
+        "delay": 2.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** GET INSIDE! ***",
+        "delay": 26.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "trigger_once",
+        "event": "OnTrigger",
+        "command": "say *** THE DOOR IS CLOSING ***",
+        "delay": 37.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "s1_win_relay",
+        "event": "OnTrigger",
+        "command": "say *** STAGE 1 BEATEN ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "s1_button",
+        "event": "OnPressed",
+        "command": "say *** ADMIN SWITCHED TO STAGE 1 ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "s1_button",
+        "event": "OnPressed",
+        "command": "say *** ADMIN SWITCHED TO STAGE 1 ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "s1_button",
+        "event": "OnPressed",
+        "command": "say *** ADMIN SWITCHED TO STAGE 1 ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "s2_button",
+        "event": "OnPressed",
+        "command": "say *** ADMIN SWITCHED TO STAGE 2 ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "s2_button",
+        "event": "OnPressed",
+        "command": "say *** ADMIN SWITCHED TO STAGE 2 ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "s2_button",
+        "event": "OnPressed",
+        "command": "say *** ADMIN SWITCHED TO STAGE 2 ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "s2_win_relay",
+        "event": "OnTrigger",
+        "command": "say *** STAGE 2 BEATEN ***",
+        "delay": 0.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      },
+      {
+        "source": "s2_win_relay",
+        "event": "OnTrigger",
+        "command": "say *** GG ***",
+        "delay": 3.0,
+        "target": "gameplay_srv_commands",
+        "target_classname": "point_servercommand"
+      }
+    ],
+    "client_commands": [],
+    "unclassified_commands": [],
     "timer_related_commands": [
       "roundtime_new 1800"
     ],

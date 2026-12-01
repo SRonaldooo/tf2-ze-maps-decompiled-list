@@ -60,6 +60,8 @@
         "water_lod_control": 1
       },
       "server_command_count": 115,
+      "client_command_count": 0,
+      "unclassified_command_count": 0,
       "timer_count": 0,
       "stage_logic_count": 7,
       "outputs": {

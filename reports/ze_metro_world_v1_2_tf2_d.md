@@ -15,6 +15,8 @@ Entity I/O connections: **316**
 | Hurt triggers | 6 |
 | Stage / round logic entities | 7 |
 | Server-command outputs | 115 |
+| Client-command outputs | 0 |
+| Unclassified Command outputs | 0 |
 | Timer-related commands | 1 |
 
 ## Spawn entities
@@ -139,6 +141,22 @@ Entity I/O connections: **316**
 - s2_button / OnPressed (+0s): say *** ADMIN SWITCHED TO STAGE 2 ***
 - s2_win_relay / OnTrigger (+0s): say *** STAGE 2 BEATEN ***
 - s2_win_relay / OnTrigger (+3s): say *** GG ***
+
+## Client-command outputs
+
+No point_clientcommand outputs detected.
+
+## Unclassified Command outputs
+
+No unclassified Command outputs detected.
+
+## Client-command outputs
+
+No point_clientcommand outputs detected.
+
+## Unclassified Command outputs
+
+No unclassified Command outputs detected.
 
 ## Timer-related commands
 
