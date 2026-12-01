@@ -280,22 +280,34 @@ def summarize_map(
     hurts = by_class(lambda name: name == "trigger_hurt")
     stage_logic = [e for e in relevant if e["classname"].lower() in STAGE_CLASSES]
 
-    server_commands: list[dict[str, Any]] = []
-    command_lines: list[str] = []
+    target_classes = {
+        entity["targetname"]: entity["classname"].lower()
+        for entity in entities if entity["targetname"]
+    }
+    command_outputs: list[dict[str, Any]] = []
     for entity in relevant:
         for connection in entity["connections"]:
             if connection["input"].lower() == "command":
-                command = connection["parameter"]
-                record = {
+                command_outputs.append({
                     "source": entity["targetname"] or entity["classname"],
                     "event": connection["event"],
-                    "command": command,
+                    "command": connection["parameter"],
                     "delay": connection["delay"],
                     "target": connection["target"],
-                }
-                server_commands.append(record)
-                command_lines.append(command)
+                    "target_classname": target_classes.get(connection["target"], "unknown"),
+                })
 
+    server_commands = [
+        item for item in command_outputs if item["target_classname"] == "point_servercommand"
+    ]
+    client_commands = [
+        item for item in command_outputs if item["target_classname"] == "point_clientcommand"
+    ]
+    unclassified_commands = [
+        item for item in command_outputs
+        if item["target_classname"] not in {"point_servercommand", "point_clientcommand"}
+    ]
+    command_lines = [item["command"] for item in server_commands]
     timer_commands = [line for line in command_lines if "roundtime" in line.lower() or "timer" in line.lower()]
     stage_commands = [line for line in command_lines if "stage" in line.lower()]
     targetnames = {e["targetname"] for e in entities if e["targetname"]}
@@ -338,7 +350,10 @@ def summarize_map(
             "push_triggers": pushes,
             "hurt_triggers": hurts,
             "stage_logic": stage_logic,
+            "command_outputs": command_outputs,
             "server_commands": server_commands,
+            "client_commands": client_commands,
+            "unclassified_commands": unclassified_commands,
             "timer_related_commands": timer_commands,
             "stage_related_commands": stage_commands,
         },
@@ -454,6 +469,8 @@ def render_report(data: dict[str, Any]) -> str:
         f"| Hurt triggers | {len(systems['hurt_triggers'])} |",
         f"| Stage / round logic entities | {len(systems['stage_logic'])} |",
         f"| Server-command outputs | {len(systems['server_commands'])} |",
+        f"| Client-command outputs | {len(systems['client_commands'])} |",
+        f"| Unclassified Command outputs | {len(systems['unclassified_commands'])} |",
         f"| Timer-related commands | {len(systems['timer_related_commands'])} |",
         "",
         "## Spawn entities",
@@ -470,6 +487,25 @@ def render_report(data: dict[str, Any]) -> str:
             lines.append(f"- {item['source']} / {item['event']} (+{fmt_value(item['delay'])}s): {item['command']}")
     else:
         lines.append("No Command outputs detected.")
+
+    lines.extend(["", "## Client-command outputs", ""])
+    if systems["client_commands"]:
+        for item in systems["client_commands"]:
+            lines.append(
+                f"- {item['source']} / {item['event']} (+{fmt_value(item['delay'])}s): {item['command']}"
+            )
+    else:
+        lines.append("No point_clientcommand outputs detected.")
+
+    lines.extend(["", "## Unclassified Command outputs", ""])
+    if systems["unclassified_commands"]:
+        for item in systems["unclassified_commands"]:
+            lines.append(
+                f"- {item['source']} -> {item['target']} ({item['target_classname']}): {item['command']}"
+            )
+        lines.append("Review these outputs before treating them as server commands.")
+    else:
+        lines.append("No unclassified Command outputs detected.")
 
     lines.extend(["", "## Client-command outputs", ""])
     if systems["client_commands"]:
@@ -573,6 +609,8 @@ def write_outputs(vmf_root: Path, output_root: Path, paths: Iterable[Path], prov
             "provenance": analysis["provenance"],
             "class_counts": analysis["stats"]["class_counts"],
             "server_command_count": len(analysis["systems"]["server_commands"]),
+            "client_command_count": len(analysis["systems"]["client_commands"]),
+            "unclassified_command_count": len(analysis["systems"]["unclassified_commands"]),
             "timer_count": len(analysis["systems"]["round_timers"]),
             "stage_logic_count": len(analysis["systems"]["stage_logic"]),
             "outputs": {
