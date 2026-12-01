@@ -1,0 +1,818 @@
+=== ZE MAP LOGIC: ze_ascension_v6b ===
+Source: ze_ascension_v6b.vmf
+Entities: 1455 total; 169 relevant; 214 I/O connections
+SPAWNS: info_player_teamspawn TeamNum=2: 8, info_player_teamspawn TeamNum=3: 32
+
+ENTITY CLASS COUNTS:
+  prop_static: 665
+  light: 154
+  prop_dynamic: 123
+  func_detail: 85
+  path_track: 62
+  info_teleport_destination: 44
+  func_nobuild: 42
+  info_player_teamspawn: 40
+  trigger_teleport: 38
+  info_particle_system: 37
+  prop_dynamic_override: 34
+  trigger_hurt: 17
+  func_breakable: 13
+  training_annotation: 13
+  trigger_once: 13
+  logic_case: 10
+  func_brush: 9
+  ambient_generic: 8
+  func_door: 7
+  info_observer_point: 6
+  env_explosion: 4
+  func_tracktrain: 3
+  logic_relay: 3
+  trigger_multiple: 3
+  filter_activator_tfteam: 2
+  game_round_win: 2
+  info_target: 2
+  logic_auto: 2
+  env_fire: 1
+  env_fog_controller: 1
+  filter_multi: 1
+  filter_tf_class: 1
+  filter_tf_condition: 1
+  func_movelinear: 1
+  func_respawnroom: 1
+  light_environment: 1
+  logic_branch: 1
+  math_counter: 1
+  point_servercommand: 1
+  point_template: 1
+  sky_camera: 1
+  team_round_timer: 1
+
+[ROUND TIMERS]
+
+[team_round_timer] id=479211 name='' position=(14960,15886,15294)
+  props: auto_countdown='1', max_length='0', reset_time='1', setup_length='10', show_in_hud='1', show_time_remaining='1', start_paused='0', timer_length='600'
+
+[TEAM FILTERS]
+
+[filter_activator_tfteam] id=469173 name='filter_humansonly' position=(14936.6,15516.5,15221)
+  props: Negated='0', TeamNum='3'
+
+[filter_activator_tfteam] id=469171 name='filter_zombiesonly' position=(14911.4,15519.5,15221)
+  props: Negated='0', TeamNum='2'
+
+[filter_multi] id=469165 name='filter_secretTeleport' position=(14939.5,15543.2,15221)
+  props: Filter01='filter_humansonly', Filter02='filter_isSpy', Filter03='filter_isTaunting', filtertype='0', Negated='0'
+
+[filter_tf_class] id=469163 name='filter_isSpy' position=(14909.5,15539.2,15221)
+  props: Negated='0', tfclass='8'
+
+[filter_tf_condition] id=469161 name='filter_isTaunting' position=(14914.5,15562.2,15221)
+  props: condition='7', Negated='0'
+
+[TELEPORTS]
+
+[trigger_teleport] id=464396 name='trigger_teleport_chapter1intro' position=(15084,15186,15278)
+  props: filtername='filter_humansonly', spawnflags='1', StartDisabled='1', target='destination_teleport_chapter1intro'
+
+[trigger_teleport] id=58339 name='trigger_teleport_lvl2_05' position=(576,1505,286.046)
+  props: spawnflags='1', StartDisabled='1', target='randomizedlocations'
+  io: OnStartTouch -> logic_tele_05 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=602599 name='trigger_teleport_lvl2_07' position=(-1120,288,920)
+  props: spawnflags='1', StartDisabled='1', target='destination_teleport_lvl2_7'
+
+[trigger_teleport] id=74455 name='trigger_teleport_lvl2_07' position=(-1728,-1471,688)
+  props: spawnflags='1', StartDisabled='1', target='destination_teleport_lvl2_7'
+
+[trigger_teleport] id=74485 name='trigger_teleport_lvl2_07' position=(-2656,-207,656)
+  props: spawnflags='1', StartDisabled='1', target='destination_teleport_lvl2_7'
+
+[trigger_teleport] id=74546 name='trigger_teleport_lvl2_08' position=(0,-479,278)
+  props: spawnflags='1', StartDisabled='1', target='destination_teleport_lvl2_8'
+
+[trigger_teleport] id=74621 name='trigger_teleport_final' position=(0,-479,591)
+  props: spawnflags='1', StartDisabled='1', target='destination_teleport_lvl2_final'
+
+[trigger_teleport] id=465083 name='trigger_teleport_chapter5intro_zombie' position=(15084,15714,15406)
+  props: filtername='filter_zombiesonly', spawnflags='1', StartDisabled='1', target='destination_teleport_chapter5intro_zombie'
+
+[trigger_teleport] id=465080 name='trigger_teleport_chapter4intro_zombie' position=(15084,15714,15374)
+  props: filtername='filter_zombiesonly', spawnflags='1', StartDisabled='1', target='destination_teleport_chapter4intro_zombie'
+
+[trigger_teleport] id=465077 name='trigger_teleport_chapter3intro_zombie' position=(15084,15714,15342)
+  props: filtername='filter_zombiesonly', spawnflags='1', StartDisabled='1', target='destination_teleport_chapter3intro_zombie'
+
+[trigger_teleport] id=465074 name='trigger_teleport_chapter2intro_zombie' position=(15084,15714,15310)
+  props: filtername='filter_zombiesonly', spawnflags='1', StartDisabled='1', target='destination_teleport_chapter2intro_zombie'
+
+[trigger_teleport] id=465068 name='trigger_teleport_chapter5intro' position=(15084,15186,15406)
+  props: filtername='filter_humansonly', spawnflags='1', StartDisabled='1', target='destination_teleport_chapter5intro'
+
+[trigger_teleport] id=465056 name='trigger_teleport_chapter4intro' position=(15084,15186,15374)
+  props: filtername='filter_humansonly', spawnflags='1', StartDisabled='1', target='destination_teleport_chapter4intro'
+
+[trigger_teleport] id=465047 name='trigger_teleport_chapter3intro' position=(15084,15186,15342)
+  props: filtername='filter_humansonly', spawnflags='1', StartDisabled='1', target='destination_teleport_chapter3intro'
+
+[trigger_teleport] id=79984 name='trigger_teleport_lvl2_07' position=(0,-479,-453.399)
+  props: spawnflags='1', StartDisabled='1', target='destination_teleport_lvl2_7'
+
+[trigger_teleport] id=465044 name='trigger_teleport_chapter2intro' position=(15084,15186,15310)
+  props: filtername='filter_humansonly', spawnflags='1', StartDisabled='1', target='destination_teleport_chapter2intro'
+
+[trigger_teleport] id=74327 name='trigger_teleport_lvl2_06' position=(-960,1509,394.047)
+  props: spawnflags='1', StartDisabled='1', target='randomizedlocations'
+  io: OnStartTouch -> logic_tele_06 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=35164 name='trigger_teleport_lvl2_04' position=(-1248,3040.5,125.954)
+  props: spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_04 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=105714 name='trigger_teleport_fall' position=(1696,-1055,-192.841)
+  props: spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_fall | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=127067 name='trigger_teleport_lvl1_01a' position=(-720,5905,213)
+  props: spawnflags='1', StartDisabled='1', target='destination_teleport_lvl1_01a'
+
+[trigger_teleport] id=131281 name='trigger_teleport_lvl2_02' position=(-155,5981.5,292)
+  props: spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_02 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=131305 name='trigger_teleport_lvl2_02' position=(-598,5455,342.5)
+  props: spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_02 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=131540 name='trigger_teleport_lvl1_01b' position=(-720,6173,213)
+  props: spawnflags='1', StartDisabled='1', target='destination_teleport_lvl1_01b'
+
+[trigger_teleport] id=183324 name='trigger_teleport_lvl1_02' position=(-83.5,5212.5,-1487.5)
+  props: spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_lvl1_02 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=183381 name='trigger_teleport_lvl1_02' position=(-149.5,5988.5,287.5)
+  props: spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_lvl1_02 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=464993 name='trigger_teleport_chapter1intro_zombie' position=(15084,15714,15278)
+  props: filtername='filter_zombiesonly', spawnflags='1', StartDisabled='1', target='destination_teleport_chapter1intro_zombie'
+
+[trigger_teleport] id=22398 name='trigger_teleport_lvl2_03' position=(-1248,4802,104)
+  props: spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_03 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=222433 name='trigger_teleport_lvl1_03' position=(10,2915.5,-1487.5)
+  props: spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_lvl1_03 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=222487 name='trigger_teleport_lvl1_03' position=(-2350.5,-762,-1487.5)
+  props: filtername='filter_zombiesonly', spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_lvl1_03 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=222505 name='trigger_teleport_lvl1_03' position=(-3535,-2201,-1487.5)
+  props: filtername='filter_zombiesonly', spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_lvl1_03 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=222511 name='trigger_teleport_lvl1_03' position=(3823.5,-2206.5,-1487.5)
+  props: filtername='filter_zombiesonly', spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_lvl1_03 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=563493 name='trigger_teleport_lvl5_01' position=(1063.46,-2685.31,-1648)
+  props: filtername='filter_humansonly', spawnflags='1', StartDisabled='1', target='destination_teleport_lvl5_01'
+
+[trigger_teleport] id=15585 name='trigger_teleport_fall' position=(0,-479,-1247)
+  props: spawnflags='1', StartDisabled='0', target='randomized'
+  io: OnStartTouch -> logic_tele_fall | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=15492 name='trigger_teleport_lvl2_02' position=(-144,5249,148)
+  props: spawnflags='1', StartDisabled='1', target='randomized'
+  io: OnStartTouch -> logic_tele_02 | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=227901 name='trigger_teleport_lvl1_04' position=(1030,-2696.59,-1648)
+  props: filtername='filter_humansonly', spawnflags='1', StartDisabled='0', target='destination_teleport_lvl1_04'
+
+[trigger_teleport] id=326765 name='trigger_teleport_fall' position=(1074,-3266,4546)
+  props: filtername='filter_humansonly', spawnflags='1', StartDisabled='0', target='randomized'
+  io: OnStartTouch -> logic_tele_fall | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=327387 name='trigger_teleport_secret_01' position=(-108,243,-1692)
+  props: filtername='filter_secretTeleport', spawnflags='1', StartDisabled='0', target='destination_teleport_secret_01'
+
+[trigger_teleport] id=327396 name='trigger_teleport_secret_01' position=(-1563.5,5275,-103.956)
+  props: filtername='filter_secretTeleport', spawnflags='1', StartDisabled='0', target='destination_teleport_secret_01'
+
+[HURT TRIGGERS]
+
+[trigger_hurt] id=51720 name='hurt_helicopterblades' position=(1066.95,4096,1206.29)
+  props: damage='99999', damagecap='99999', damagemodel='0', damagetype='65536', fademaxdist='15000', fademindist='14000', nodmgforce='0', parentname='tracktrain_helicopter', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=341715 name='hurt_falldamage' position=(-951.5,1504.5,-280)
+  props: damage='1000', damagecap='1000', damagemodel='0', damagetype='32', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=341778 name='hurt_falldamage' position=(600.5,1520.5,-280)
+  props: damage='1000', damagecap='1000', damagemodel='0', damagetype='32', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=401926 name='hurt_falldamage' position=(944,-4479,3268)
+  props: damage='999999', damagecap='999999', damagemodel='0', damagetype='32', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=390781 name='hurt_humansshouldntbehere' position=(3581.53,-2207,-1534)
+  props: damage='0.5', damagecap='25', damagemodel='1', damagetype='16', filtername='filter_humansonly', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=76804 name='hurt_nuke' position=(1024,-3167,5024)
+  props: damage='99999', damagecap='99999', damagemodel='0', damagetype='72', nodmgforce='0', spawnflags='1', StartDisabled='1'
+
+[trigger_hurt] id=76873 name='hurt_nuke' position=(1040,-2439,4040)
+  props: damage='99999', damagecap='99999', damagemodel='0', damagetype='72', nodmgforce='0', spawnflags='1', StartDisabled='1'
+
+[trigger_hurt] id=76943 name='hurt_nuke' position=(32,-479,844)
+  props: damage='99999', damagecap='99999', damagemodel='0', damagetype='72', nodmgforce='0', spawnflags='1', StartDisabled='1'
+
+[trigger_hurt] id=365566 name='hurt_falldamage' position=(-545,-2347,3152)
+  props: damage='999999', damagecap='999999', damagemodel='0', damagetype='32', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=105717 name='hurt_falldamage' position=(1712,-1055,-176)
+  props: damage='1000', damagecap='1000', damagemodel='0', damagetype='32', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=401935 name='hurt_falldamage' position=(2368,-2319,3268)
+  props: damage='999999', damagecap='999999', damagemodel='0', damagetype='32', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=15640 name='hurt_falldamage' position=(0,-479,-1207.5)
+  props: damage='1000', damagecap='1000', damagemodel='0', damagetype='32', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=390746 name='hurt_humansshouldntbehere' position=(-2432,-671,-1534)
+  props: damage='0.5', damagecap='25', damagemodel='1', damagetype='16', filtername='filter_humansonly', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=390701 name='hurt_humansshouldntbehere' position=(-3349.34,-2271,-1534)
+  props: damage='0.5', damagecap='25', damagemodel='1', damagetype='16', filtername='filter_humansonly', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=326834 name='hurt_damage_secret' position=(1040,-3202.21,5472)
+  props: damage='3', damagecap='3', damagemodel='0', damagetype='16', nodmgforce='0', spawnflags='1', StartDisabled='1'
+
+[trigger_hurt] id=401893 name='hurt_falldamage' position=(-544,-3311,3268)
+  props: damage='999999', damagecap='999999', damagemodel='0', damagetype='32', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[trigger_hurt] id=401974 name='hurt_falldamage' position=(1968,-223,3268)
+  props: damage='999999', damagecap='999999', damagemodel='0', damagetype='32', nodmgforce='0', spawnflags='1', StartDisabled='0'
+
+[STAGE / ROUND LOGIC]
+
+[logic_relay] id=464386 name='Relay_Level1' position=(15272,15891,15262)
+  props: spawnflags='0', StartDisabled='0'
+  io: OnTrigger -> COMMANDSHERE | Command | ze_map_say {collectors} **Chapter I: Streets** | 12 | 1
+  io: OnTrigger -> TA_Chapter1_Intro | Show |  | 12 | 1
+  io: OnTrigger -> COMMANDSHERE | Command | ze_map_timer 20 | 0 | 1
+  io: OnTrigger -> trigger_teleport_chapter1intro | Enable |  | 20 | 1
+  io: OnTrigger -> trigger_teleport_chapter1intro_zombie | Enable |  | 25 | 1
+  io: OnTrigger -> prop_elevatordoors_spawn | Break |  | 21.75 | 1
+  io: OnTrigger -> trigger_teleport_lvl1_01b | Enable |  | 21 | 1
+  io: OnTrigger -> trigger_teleport_lvl1_01a | Enable |  | 21 | 1
+  io: OnTrigger -> prop_elevatordoors_spawn | SetAnimation | open | 21 | 1
+  io: OnTrigger -> TA_StreetsRoute | Show |  | 20 | 1
+  io: OnTrigger -> prop_woodenplanks_02 | Kill |  | 0 | 1
+  io: OnTrigger -> trigger_teleport_activator_08 | Kill |  | 0 | 1
+  io: OnTrigger -> prop_rooftops | Kill |  | 0 | 1
+  io: OnTrigger -> prop_lvl3_newprops | Kill |  | 0 | 1
+  io: OnTrigger -> prop_lvl4_newprops | Kill |  | 0 | 1
+
+[logic_case] id=464384 name='Level_Case' position=(15272,15891,15246)
+  props: Case01='1', Case02='2', Case03='3', Case04='4', Case05='5'
+  io: OnCase01 -> Relay_Level1 | Trigger |  | 0 | 1
+  io: OnCase02 -> Relay_Level2 | Trigger |  | 0 | 1
+
+[logic_relay] id=464388 name='Relay_Level2' position=(15272,15891,15278)
+  props: spawnflags='0', StartDisabled='0'
+  io: OnTrigger -> trigger_teleport_chapter2intro_zombie | Enable |  | 25 | 1
+  io: OnTrigger -> trigger_teleport_chapter2intro | Enable |  | 20 | 1
+  io: OnTrigger -> TA_Chapter2_Intro | Show |  | 12 | 1
+  io: OnTrigger -> COMMANDSHERE | Command | ze_map_say {collectors} **Chapter II: Rooftops** | 12 | 1
+  io: OnTrigger -> COMMANDSHERE | Command | ze_map_timer 20 | 0 | 1
+  io: OnTrigger -> gate_lvl2_spawnvents | Break |  | 26 | 1
+  io: OnTrigger -> gate_lvl2_spawn | Open |  | 21 | 1
+  io: OnTrigger -> TA_RooftopRoute | Show |  | 20 | 1
+  io: OnTrigger -> prop_woodenplanks_02 | Kill |  | 0 | 1
+  io: OnTrigger -> prop_streets | Kill |  | 0 | 1
+  io: OnTrigger -> prop_lvl3_newprops | Kill |  | 0 | 1
+  io: OnTrigger -> prop_lvl4_newprops | Kill |  | 0 | 1
+  io: OnTrigger -> trigger_lvl1_gate_03 | Kill |  | 0 | 1
+
+[math_counter] id=464390 name='Level_Counter' position=(15272,15872,15246)
+  props: max='2', min='1', startvalue='1'
+  io: OnGetValue -> Level_Case | InValue |  | 0 | -1
+
+[game_round_win] id=464368 name='GRW_HumanWIN' position=(14896,15875,15256)
+  props: force_map_reset='1', switch_teams='0', TeamNum='3'
+
+[game_round_win] id=464366 name='GRW_ZombieWIN' position=(14922.6,15875.6,15256)
+  props: force_map_reset='1', switch_teams='0', TeamNum='2'
+
+[logic_relay] id=464376 name='Relay_Perm_Branch' position=(15077,15882,15249)
+  props: spawnflags='0', StartDisabled='0'
+  io: OnTrigger -> COMMANDSHERE | Command | ze_map_say {collectors} ** This gets executed every round now** | 0 | -1
+
+[logic_case] id=469002 name='logic_tele_06' position=(15156,15494,15235.5)
+  io: OnCase01 -> trigger_teleport_lvl2_06 | AddOutput | target destination_teleport_lvl2_06a | 0 | -1
+  io: OnCase02 -> trigger_teleport_lvl2_06 | AddOutput | target destination_teleport_lvl2_06b | 0 | -1
+  io: OnCase03 -> trigger_teleport_lvl2_06 | AddOutput | target destination_teleport_lvl2_06c | 0 | -1
+  io: OnCase04 -> trigger_teleport_lvl2_06 | AddOutput | target destination_teleport_lvl2_06d | 0 | -1
+
+[logic_case] id=469000 name='logic_tele_05' position=(15188,15494,15235.5)
+  io: OnCase01 -> trigger_teleport_lvl2_05 | AddOutput | target destination_teleport_lvl2_05a | 0 | -1
+  io: OnCase02 -> trigger_teleport_lvl2_05 | AddOutput | target destination_teleport_lvl2_05b | 0 | -1
+  io: OnCase03 -> trigger_teleport_lvl2_05 | AddOutput | target destination_teleport_lvl2_05c | 0 | -1
+  io: OnCase04 -> trigger_teleport_lvl2_05 | AddOutput | target destination_teleport_lvl2_05d | 0 | -1
+
+[logic_case] id=468998 name='logic_tele_04' position=(15220,15494,15235.5)
+  io: OnCase01 -> trigger_teleport_lvl2_04 | AddOutput | target destination_teleport_lvl2_05a | 0 | -1
+  io: OnCase02 -> trigger_teleport_lvl2_04 | AddOutput | target destination_teleport_lvl2_05b | 0 | -1
+  io: OnCase03 -> trigger_teleport_lvl2_04 | AddOutput | target destination_teleport_lvl2_05c | 0 | -1
+  io: OnCase04 -> trigger_teleport_lvl2_04 | AddOutput | target destination_teleport_lvl2_05d | 0 | -1
+
+[logic_case] id=468996 name='logic_tele_03' position=(15248,15494,15235.5)
+  io: OnCase01 -> trigger_teleport_lvl2_03 | AddOutput | target destination_teleport_lvl2_03a | 0 | -1
+  io: OnCase02 -> trigger_teleport_lvl2_03 | AddOutput | target destination_teleport_lvl2_03b | 0 | -1
+  io: OnCase03 -> trigger_teleport_lvl2_03 | AddOutput | target destination_teleport_lvl2_03c | 0 | -1
+
+[logic_case] id=468994 name='logic_tele_02' position=(15272,15494,15235.5)
+  io: OnCase02 -> trigger_teleport_lvl2_02 | AddOutput | target destination_teleport_lvl2_02b | 0 | -1
+  io: OnCase01 -> trigger_teleport_lvl2_02 | AddOutput | target destination_teleport_lvl2_02a | 0 | -1
+  io: OnCase03 -> trigger_teleport_lvl2_02 | AddOutput | target destination_teleport_lvl2_02c | 0 | -1
+
+[logic_case] id=468992 name='logic_tele_01' position=(15292,15494,15235.5)
+  io: OnCase01 -> trigger_teleport_lvl2_01 | AddOutput | target destination_teleport_lvl2_01a | 0 | -1
+  io: OnCase02 -> trigger_teleport_lvl2_01 | AddOutput | target destination_teleport_lvl2_01b | 0 | -1
+  io: OnCase03 -> trigger_teleport_lvl2_01 | AddOutput | target destination_teleport_lvl2_01c | 0 | -1
+
+[logic_case] id=468990 name='logic_tele_fall' position=(15316,15494,15235.5)
+  io: OnCase01 -> trigger_teleport_fall | AddOutput | target destination_teleport_lvl2_01a | 0 | -1
+  io: OnCase02 -> trigger_teleport_fall | AddOutput | target destination_teleport_lvl2_01b | 0 | -1
+  io: OnCase03 -> trigger_teleport_fall | AddOutput | target destination_teleport_lvl2_01c | 0 | -1
+
+[logic_case] id=468988 name='logic_tele_lvl1_03' position=(15285.9,15518,15235.5)
+  io: OnCase01 -> trigger_teleport_lvl1_03 | AddOutput | target destination_teleport_lvl1_03a | 0 | -1
+  io: OnCase02 -> trigger_teleport_lvl1_03 | AddOutput | target destination_teleport_lvl1_03b | 0 | -1
+  io: OnCase03 -> trigger_teleport_lvl1_03 | AddOutput | target destination_teleport_lvl1_03c | 0 | -1
+  io: OnCase04 -> trigger_teleport_lvl1_03 | AddOutput | target destination_teleport_lvl1_03d | 0 | -1
+
+[logic_case] id=468986 name='logic_tele_lvl1_02' position=(15311.9,15518,15235.5)
+  io: OnCase01 -> trigger_teleport_lvl1_02 | AddOutput | target destination_teleport_lvl1_02a | 0 | -1
+  io: OnCase02 -> trigger_teleport_lvl1_02 | AddOutput | target destination_teleport_lvl1_02b | 0 | -1
+  io: OnCase03 -> trigger_teleport_lvl1_02 | AddOutput | target destination_teleport_lvl1_02c | 0 | -1
+  io: OnCase04 -> trigger_teleport_lvl1_02 | AddOutput | target destination_teleport_lvl1_02d | 0 | -1
+
+[logic_branch] id=464374 name='Perm_Branch' position=(15077,15882,15233)
+  props: InitialValue='0'
+  io: OnTrue -> Relay_Perm_Branch | Trigger |  | 0 | -1
+
+[OTHER RELEVANT GAMEPLAY ENTITIES]
+
+[func_door] id=13219 name='gate_lvl2_02' position=(-1052,2336.5,-63.3557)
+  props: disablereceiveshadows='0', disableshadows='0', dmg='0', fademaxdist='15000', fademindist='14000', forceclosed='Yes', health='0', ignoredebris='0', lip='20', locked_sentence='0', loopmovesound='0', movedir='-90 0 0', noise1='RotDoorSound.DefaultArrive', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnpos='0', speed='50', unlocked_sentence='0', wait='-1'
+
+[func_door] id=13244 name='gate_lvl2_02' position=(-1436,2336.5,-63.3557)
+  props: disablereceiveshadows='0', disableshadows='0', dmg='0', fademaxdist='15000', fademindist='14000', forceclosed='Yes', health='0', ignoredebris='0', lip='20', locked_sentence='0', loopmovesound='0', movedir='-90 0 0', noise1='RotDoorSound.DefaultArrive', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnpos='0', speed='50', unlocked_sentence='0', wait='-1'
+
+[func_door] id=10668 name='gate_lvl2_01' position=(-1052,4192.5,-63.3557)
+  props: disablereceiveshadows='0', disableshadows='0', dmg='0', fademaxdist='15000', fademindist='14000', forceclosed='Yes', health='0', ignoredebris='0', lip='20', locked_sentence='0', loopmovesound='0', movedir='-90 0 0', noise1='RotDoorSound.DefaultArrive', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnpos='0', speed='50', unlocked_sentence='0', wait='-1'
+
+[func_door] id=10674 name='gate_lvl2_01' position=(-1436,4192.5,-63.3557)
+  props: disablereceiveshadows='0', disableshadows='0', dmg='0', fademaxdist='15000', fademindist='14000', forceclosed='Yes', health='0', ignoredebris='0', lip='20', locked_sentence='0', loopmovesound='0', movedir='-90 0 0', noise1='RotDoorSound.DefaultArrive', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnpos='0', speed='50', unlocked_sentence='0', wait='-1'
+
+[info_player_teamspawn] id=464407 name='' position=(14668,15762,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464401 name='' position=(14476,15762,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464403 name='' position=(14540,15762,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464405 name='' position=(14604,15762,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[point_template] id=464392 name='Template_PermEntities' position=(15127.8,15880,15233)
+  props: spawnflags='2', Template01='Level_Counter', Template02='Perm_Branch'
+
+[info_target] id=464394 name='Map_InitPermEntities' position=(15111.8,15880,15233)
+  props: angles='0 0 0', spawnflags='0'
+  io: OnUser1 -> !self | Kill |  | 0.06 | 1
+  io: OnUser1 -> Level_Counter | AddOutput | classname info_target | 0.03 | 1
+  io: OnUser1 -> Template_PermEntities | ForceSpawn |  | 0 | 1
+  io: OnUser1 -> Perm_Branch | AddOutput | classname info_target | 0.03 | 1
+
+[info_player_teamspawn] id=465014 name='' position=(15628,15570,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465016 name='' position=(15628,15762,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465018 name='' position=(15628,15698,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[path_track] id=57236 name='path_part_helicopter_10' position=(-1840,628,216)
+  props: angles='0 -90 0', fademaxdist='5000', fademindist='4900', orientationtype='2', radius='0', spawnflags='0', speed='100', target='path_part_helicopter_11'
+  io: OnPass -> trigger_teleport_lvl2_06 | Enable |  | 0 | 1
+
+[func_breakable] id=341571 name='gate_lvl1_02_breakable' position=(1056,-2471,-1455)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='1', material='0', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='0', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='1', spawnobject='0'
+
+[logic_auto] id=464364 name='' position=(14888,15885,15294)
+  props: spawnflags='1'
+  io: OnMultiNewRound -> TA_Credits | Show |  | 5 | 1
+  io: OnMultiNewRound -> COMMANDSHERE | Command | ze_map_say {gold} **This map is made by T-Revvington.** | 5 | 3
+  io: OnMultiNewRound -> COMMANDSHERE | Command | ze_map_say {gold} **Welcome to ze_ascension_v6.** | 2 | 3
+  io: OnMultiNewRound -> tracktrain_helicopter | Stop |  | 0 | 1
+  io: OnMultiNewMap -> tracktrain_helicopter | Stop |  | 0 | 1
+  io: OnMultiNewRound -> TA_MapName | Show |  | 2 | 1
+
+[path_track] id=59930 name='path_part_helicopter_15' position=(-423,-824,530)
+  props: angles='0 0 0', fademaxdist='5000', fademindist='4900', orientationtype='2', radius='0', spawnflags='0', speed='150', target='path_part_helicopter_16'
+  io: OnPass -> trigger_teleport_lvl2_07 | Enable |  | 7 | 1
+  io: OnPass -> TA_TowerZombies1 | Show |  | 3 | 0
+
+[point_servercommand] id=464362 name='COMMANDSHERE' position=(14920.6,15897.6,15256)
+
+[logic_auto] id=464378 name='' position=(15076,15900,15233)
+  props: spawnflags='1'
+  io: OnMapSpawn -> Level_Counter | GetValue |  | 0.02 | 1
+  io: OnMapSpawn -> Map_InitPermEntities | FireUser1 |  | 0 | 1
+  io: OnMapSpawn -> Perm_Branch | Test |  | 0.02 | 1
+
+[func_tracktrain] id=38789 name='tracktrain_bridge2' position=(2170,4944,992)
+  props: bank='0', disablereceiveshadows='1', disableshadows='1', dmg='50', height='0', ManualAccelSpeed='0', ManualDecelSpeed='0', ManualSpeedChanges='0', MoveSoundMaxPitch='200', MoveSoundMaxTime='0', MoveSoundMinPitch='60', MoveSoundMinTime='0', orientationtype='1', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='514', speed='0', startspeed='22', target='path_start_bridge2', velocitytype='0', volume='10', wheels='50'
+
+[path_track] id=72678 name='path_part_helicopter_25' position=(207,-2136,1893)
+  props: angles='0 90 0', orientationtype='2', radius='0', spawnflags='0', speed='200', target='path_part_helicopter_26'
+  io: OnPass -> trigger_teleport_lvl2_08 | Enable |  | 5 | 1
+  io: OnPass -> TA_TowerZombies2 | Show |  | 1 | 0
+
+[trigger_once] id=74658 name='trigger_teleport_activator_08' position=(1547,-2383,4167.47)
+  props: filtername='filter_humansonly', spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> trigger_teleport_activator_08 | Kill |  | 21 | 1
+  io: OnStartTouch -> trigger_teleport_final | Enable |  | 20 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **The finale will begin when you press the button. Prepare!** | 1 | 1
+  io: OnStartTouch -> TA_FinaleMessage | Show |  | 1 | 1
+
+[trigger_multiple] id=469609 name='trigger_wincon1' position=(1040,-3167,4000)
+  props: filtername='filter_humansonly', spawnflags='1', StartDisabled='1', wait='1'
+  io: OnStartTouch -> GRW_HumanWIN | RoundWin |  | 2 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Humans win.** | 2 | 1
+  io: OnStartTouch -> Level_Counter | Add | 1 | 2 | 1
+
+[trigger_multiple] id=469606 name='trigger_wincon1_disabler' position=(1040,-3166.36,4032)
+  props: filtername='filter_zombiesonly', spawnflags='1', StartDisabled='1', wait='1'
+  io: OnStartTouchAll -> trigger_wincon1 | Disable |  | 0 | -1
+  io: OnEndTouchAll -> trigger_wincon1 | Enable |  | 0 | -1
+
+[trigger_once] id=76984 name='trigger_nuke' position=(1040,-3543,4048)
+  props: spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> hurt_nuke | Enable |  | 68 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Final Door is now closing.** | 38 | 1
+  io: OnStartTouch -> gate_final | Close |  | 38 | 1
+  io: OnStartTouch -> trigger_teleport_final | Enable |  | 10 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Nuke Button has been pressed.** | 0 | 1
+  io: OnStartTouch -> trigger_lvl1_gate_03 | Kill |  | 0 | 1
+  io: OnStartTouch -> trigger_teleport_activator_08 | Kill |  | 0 | 1
+  io: OnStartTouch -> TA_FinaleDefend | Show |  | 6 | -1
+  io: OnStartTouch -> TA_FinaleMessage | Hide |  | 0 | -1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_timer 30 | 8 | 1
+
+[func_door] id=77082 name='gate_final' position=(1040,-2799.5,4032.64)
+  props: disablereceiveshadows='0', disableshadows='0', dmg='99999', forceclosed='Yes', health='0', ignoredebris='0', lip='20', locked_sentence='0', loopmovesound='0', movedir='-90 0 0', noise1='RotDoorSound.DefaultArrive', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnpos='1', speed='10', unlocked_sentence='0', wait='-1'
+  io: OnFullyClosed -> trigger_wincon1 | Enable |  | 5 | 1
+  io: OnFullyClosed -> hurt_nuke | Enable |  | 5 | 1
+  io: OnFullyClosed -> sfx_helicopterblades | StopSound |  | 4 | 1
+  io: OnFullyClosed -> sfx_nuke | PlaySound |  | 4 | 1
+  io: OnFullyClosed -> COMMANDSHERE | Command | ze_map_say {collectors} **The nuke has dropped. Brace for impact.** | 1 | 1
+  io: OnFullyClosed -> ambient_wind | StopSound |  | 0 | 1
+  io: OnFullyClosed -> ambient_windstreets | StopSound |  | 0 | 1
+  io: OnFullyClosed -> trigger_wincon1_disabler | Enable |  | 5 | 1
+
+[path_track] id=56276 name='path_part_helicopter_2' position=(568,806,188)
+  props: angles='0 180 0', fademaxdist='5000', fademindist='4900', orientationtype='2', radius='0', spawnflags='0', speed='100', target='path_part_helicopter_3'
+  io: OnPass -> TA_HelicopterWarning | Show |  | 0 | 1
+
+[path_track] id=56284 name='path_part_helicopter_3' position=(210,736,147)
+  props: angles='0 180 0', fademaxdist='5000', fademindist='4900', orientationtype='2', radius='0', spawnflags='0', speed='100', target='path_part_helicopter_6'
+  io: OnPass -> trigger_teleport_lvl2_05 | Enable |  | 0 | 1
+
+[info_player_teamspawn] id=465028 name='' position=(15692,15570,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465026 name='' position=(15692,15634,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465024 name='' position=(15692,15698,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465022 name='' position=(15692,15762,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465020 name='' position=(15628,15634,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[func_tracktrain] id=37590 name='tracktrain_bridge1' position=(2172,2064,992)
+  props: bank='0', disablereceiveshadows='1', disableshadows='1', dmg='50', height='0', ManualAccelSpeed='0', ManualDecelSpeed='0', ManualSpeedChanges='0', MoveSoundMaxPitch='200', MoveSoundMaxTime='0', MoveSoundMinPitch='60', MoveSoundMinTime='0', orientationtype='1', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='514', speed='0', startspeed='22', target='path_start_bridge1', velocitytype='0', volume='10', wheels='50'
+
+[func_door] id=5489 name='gate_lvl2_spawn' position=(-60,5408.5,192.5)
+  props: disablereceiveshadows='0', disableshadows='0', dmg='0', forceclosed='Yes', health='0', ignoredebris='0', lip='20', locked_sentence='0', loopmovesound='0', movedir='-90 0 0', noise1='RotDoorSound.DefaultArrive', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnpos='0', speed='50', unlocked_sentence='0', wait='-1'
+  io: OnOpen -> ambient_wind | PlaySound |  | 0 | 1
+  io: OnOpen -> TA_Plankpile | Show |  | 3 | 1
+  io: OnOpen -> TA_LVL2_GateSpawn | Show |  | 0 | 1
+
+[path_track] id=106758 name='path_part_helicopter_60' position=(-3136,-2368,1024)
+  props: angles='0 0 0', fademaxdist='5000', fademindist='4900', orientationtype='0', radius='0', spawnflags='0', speed='500', target='path_part_helicopter_61'
+  io: OnPass -> sfx_helicoptercrash | PlaySound |  | 0 | 1
+  io: OnPass -> sfx_helicopterblades | StopSound |  | 0 | -1
+
+[trigger_once] id=33015 name='trigger_lvl2_bridge_expansion' position=(-1264,1313,108)
+  props: spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> tracktrain_bridge1 | StartForward |  | 1 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Bridge has now been fully extended.** | 30 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Bridge will be fully extended in 30 seconds.** | 0 | 1
+  io: OnStartTouch -> trigger_teleport_lvl2_04 | Enable |  | 40 | 1
+  io: OnStartTouch -> tracktrain_bridge2 | StartForward |  | 0 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_timer 30 | 0 | 1
+
+[info_player_teamspawn] id=464733 name='' position=(15148,15858,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='2'
+
+[trigger_once] id=51753 name='trigger_helicopter' position=(359,1468.5,454)
+  props: spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Helicopter will take off in 60 seconds.** | 0 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Helicopter is now taking off.** | 60 | 1
+  io: OnStartTouch -> tracktrain_helicopter | StartForward |  | 60 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_timer 60 | 0 | 1
+
+[info_player_teamspawn] id=464731 name='' position=(15020,15858,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='2'
+
+[info_player_teamspawn] id=464713 name='' position=(14892,15858,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='2'
+
+[func_breakable] id=131134 name='' position=(-700,5488,304)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='300', material='2', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='0', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnobject='0'
+
+[trigger_multiple] id=38872 name='trigger_fallscream' position=(0,-479,-304)
+  props: spawnflags='1', StartDisabled='0', wait='1'
+  io: OnTrigger -> !activator | SpeakResponseConcept | HalloweenLongFall | 0 | -1
+
+[func_breakable] id=131418 name='gate_lvl2_spawnvents' position=(-264,5488,304)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='1', material='2', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='0', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='1', spawnobject='0'
+
+[func_breakable] id=131460 name='gate_lvl2_spawnvents' position=(-576,5752,304)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='1', material='2', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='0', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='1', spawnobject='0'
+
+[func_breakable] id=131997 name='' position=(-496,5380,304)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='300', material='2', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='0', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnobject='0'
+
+[trigger_once] id=563179 name='trigger_lvl5_gate_01' position=(-200,5090,-1532)
+  props: spawnflags='1', StartDisabled='1'
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **SOMETHING IS HORRIBLY WRONG** | 0 | 1
+  io: OnStartTouch -> TA_Glitch_01 | Show |  | 1 | 1
+  io: OnStartTouch -> TA_Glitch_02 | Show |  | 6 | 1
+  io: OnStartTouch -> trigger_teleport_lvl1_02 | Enable |  | 10 | 1
+
+[info_player_teamspawn] id=464979 name='' position=(14892,15794,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='2'
+
+[info_player_teamspawn] id=464981 name='' position=(15020,15794,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='2'
+
+[info_player_teamspawn] id=464983 name='' position=(15148,15794,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='2'
+
+[info_player_teamspawn] id=464985 name='' position=(15276,15794,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='2'
+
+[func_tracktrain] id=52505 name='tracktrain_helicopter' position=(1062.9,4095,625.79)
+  props: bank='0', disablereceiveshadows='0', disableshadows='0', dmg='0', height='0', ManualAccelSpeed='0', ManualDecelSpeed='0', ManualSpeedChanges='0', MoveSoundMaxPitch='200', MoveSoundMaxTime='0', MoveSoundMinPitch='60', MoveSoundMinTime='0', orientationtype='3', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='514', speed='0', startspeed='500', target='path_start_helicopter', velocitytype='2', volume='10', wheels='150'
+
+[trigger_once] id=174979 name='trigger_lvl1_gate_01' position=(-69.2,251.92,-1551)
+  props: spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Explosives will detonate in 30 seconds.** | 30 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Explosives will detonate in 5 seconds.** | 55 | 1
+  io: OnStartTouch -> props_lvl1_barricade_together | Kill |  | 60 | 1
+  io: OnStartTouch -> props_lvl1_barricade_explosion | Explode |  | 60 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Barricade destroyed! Get to the Tower!** | 60 | 1
+  io: OnStartTouch -> gate_lvl1_01 | Kill |  | 60 | 1
+  io: OnStartTouch -> prop_explosives_dropoff | Kill |  | 60 | 1
+  io: OnStartTouch -> barrel_train | Open |  | 0 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Explosives have been placed. They will explode in 60 seconds.** | 0 | 1
+  io: OnStartTouch -> trigger_teleport_lvl1_03 | Enable |  | 90 | 1
+  io: OnStartTouch -> prop_explosives_dropoffarrow | Kill |  | 0 | 1
+  io: OnStartTouch -> trigger_lvl1_intro | Enable |  | 0 | 1
+  io: OnStartTouch -> trigger_teleport_secret_01 | Kill |  | 60 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_timer 90 | 0 | 1
+
+[trigger_once] id=183408 name='trigger_lvl1_intro' position=(-192,5139,-1551)
+  props: _light='225 0 0 100', spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **We need to reach the tower with the bright red lights.** | 0 | 1
+  io: OnStartTouch -> trigger_teleport_lvl1_02 | Enable |  | 15 | 1
+  io: OnStartTouch -> ambient_windstreets | PlaySound |  | 0 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **We need to destroy the barricade at the end of the road. Place your explosives.** | 3 | 1
+  io: OnStartTouch -> TA_Barricade | Show |  | 3 | 1
+  io: OnStartTouch -> TA_LVL1_ELEVATORS | Hide |  | 3 | 1
+
+[info_player_teamspawn] id=464735 name='' position=(15276,15858,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='2'
+
+[info_player_teamspawn] id=464689 name='' position=(14476,15698,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464699 name='' position=(14540,15634,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[func_door] id=221412 name='gate_lvl1_02' position=(1056,-2471,-1653.5)
+  props: disablereceiveshadows='0', disableshadows='0', dmg='0', forceclosed='Yes', health='0', ignoredebris='0', lip='2', locked_sentence='0', loopmovesound='0', movedir='90 0 0', noise1='RotDoorSound.DefaultArrive', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnpos='0', speed='50', unlocked_sentence='0', wait='-1'
+
+[info_player_teamspawn] id=464691 name='' position=(14540,15698,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[trigger_once] id=221553 name='trigger_lvl1_gate_02' position=(-178.695,-1757.71,-1548)
+  props: spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> gate_lvl1_02 | Open |  | 90 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Tower Gate now opening. Get inside!** | 90 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Tower Gate opens in 5 seconds.** | 85 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Tower Gate opens in 90 seconds.** | 0 | 1
+  io: OnStartTouch -> trigger_teleport_final | Enable |  | 120 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Tower Gate opens in 30 seconds.** | 60 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Tower Gate opens in 60 seconds.** | 30 | 1
+  io: OnStartTouch -> gate_lvl1_02_breakable | Kill |  | 90 | 1
+  io: OnStartTouch -> TA_TowerDoor | Show |  | 90 | 1
+  io: OnStartTouch -> trigger_teleport_lvl1_03 | Enable |  | 15 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Zombies can move between tunnels!** | 10 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_timer 90 | 0 | 1
+
+[trigger_once] id=221698 name='trigger_lvl1_gate_03' position=(1309,-2803.5,3995)
+  props: spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> trigger_teleport_final | Enable |  | 20 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **The finale will begin when you press the button. Prepare!** | 0 | 1
+  io: OnStartTouch -> trigger_lvl1_gate_03 | Kill |  | 21 | 1
+  io: OnStartTouch -> TA_FinaleMessage | Show |  | 0 | 1
+  io: OnStartTouch -> TA_TowerDoor | Hide |  | 3 | 1
+
+[info_player_teamspawn] id=464701 name='' position=(14604,15634,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464695 name='' position=(14668,15698,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464697 name='' position=(14476,15634,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464707 name='' position=(14540,15570,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464705 name='' position=(14476,15570,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464711 name='' position=(14668,15570,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464693 name='' position=(14604,15698,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464709 name='' position=(14604,15570,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=464998 name='' position=(15500,15762,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[func_breakable] id=14969 name='' position=(-1632,2752,64)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='150', material='0', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='24', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnobject='0'
+
+[func_breakable] id=14965 name='' position=(-1632,3264,64)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='150', material='0', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='24', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnobject='0'
+
+[info_player_teamspawn] id=465000 name='' position=(15564,15762,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[func_breakable] id=14962 name='' position=(-1632,3776,64)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='150', material='0', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='24', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnobject='0'
+
+[func_breakable] id=13227 name='gate_lvl2_02_window' position=(-1246,2336,160)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='1', material='0', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='0', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='1', spawnobject='0'
+
+[trigger_once] id=13255 name='trigger_lvl2_gate_02' position=(-1248,2409,-32)
+  props: spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> gate_lvl2_02 | Open |  | 30 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Gate 2 has opened.** | 30 | 1
+  io: OnStartTouch -> gate_lvl2_02_window | Break |  | 32 | 1
+  io: OnStartTouch -> trigger_teleport_lvl2_03 | Enable |  | 40 | 1
+  io: OnStartTouch -> TA_LVL2_Gate02 | Show |  | 30 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_timer 30 | 0 | 1
+
+[func_breakable] id=12288 name='' position=(-864,2752,64)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='150', material='0', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='24', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnobject='0'
+
+[func_breakable] id=12285 name='' position=(-864,3264,64)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='150', material='0', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='24', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnobject='0'
+
+[trigger_once] id=11829 name='trigger_woodenplanks_01' position=(-1552,5265,-15)
+  props: spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Planks acquired. Planks being placed in 15 seconds.** | 0 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Planks placed.** | 15 | 1
+  io: OnStartTouch -> prop_woodpile_01 | Break |  | 15 | 1
+  io: OnStartTouch -> prop_woodenplanks_01 | Enable |  | 15 | 1
+  io: OnStartTouch -> prop_woodpileleftover_01 | Enable |  | 15 | 1
+  io: OnStartTouch -> prop_woodpile_arrow | Kill |  | 0 | 1
+  io: OnStartTouch -> prop_woodenplanks_02 | Enable |  | 15 | 1
+
+[func_movelinear] id=214071 name='barrel_train' position=(-108,247,-1776)
+  props: blockdamage='0', disablereceiveshadows='0', movedir='-90 0 0', movedistance='60', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='8', speed='100000', startposition='0'
+
+[func_breakable] id=10797 name='gate_lvl2_01_window' position=(-1246,4192,160)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='1', material='0', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='0', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='1', spawnobject='0'
+
+[func_breakable] id=10760 name='' position=(-864,3776,64)
+  props: disablereceiveshadows='0', disableshadows='0', ExplodeDamage='0', explodemagnitude='0', ExplodeRadius='0', explosion='0', gibdir='0 0 0', health='150', material='0', minhealthdmg='0', nodamageforces='0', PerformanceMode='0', physdamagescale='1.0', pressuredelay='0', propdata='24', renderamt='255', rendercolor='255 255 255', renderfx='0', rendermode='0', spawnflags='0', spawnobject='0'
+
+[trigger_once] id=10663 name='trigger_lvl2_gate_01' position=(-1248,4265,-32)
+  props: spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> gate_lvl2_01 | Open |  | 30 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_say {collectors} **Gate 1 has opened.** | 30 | 1
+  io: OnStartTouch -> gate_lvl2_01_window | Break |  | 32 | 1
+  io: OnStartTouch -> trigger_teleport_lvl2_02 | Enable |  | 40 | 1
+  io: OnStartTouch -> trigger_woodenplanks_01 | Disable |  | 40 | 1
+  io: OnStartTouch -> prop_woodpile_01 | Break |  | 40 | 1
+  io: OnStartTouch -> prop_woodenplanks_01 | Enable |  | 40 | 1
+  io: OnStartTouch -> prop_woodpileleftover_01 | Enable |  | 40 | 1
+  io: OnStartTouch -> prop_woodpile_arrow | Kill |  | 40 | 1
+  io: OnStartTouch -> prop_woodenplanks_02 | Enable |  | 40 | 1
+  io: OnStartTouch -> trigger_teleport_secret_01 | Kill |  | 40 | 1
+  io: OnStartTouch -> COMMANDSHERE | Command | ze_map_timer 30 | 0 | 1
+
+[info_player_teamspawn] id=465008 name='' position=(15564,15634,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[trigger_once] id=327257 name='trigger_secretactivated' position=(1022,-3223,5712)
+  props: spawnflags='1', StartDisabled='0'
+  io: OnStartTouch -> hurt_damage_secret | Enable |  | 30 | 1
+  io: OnStartTouch -> trigger_teleport_secret_01 | Kill |  | 5 | 1
+  io: OnStartTouch -> sfx_secretactivated | PlaySound |  | 0 | 1
+  io: OnStartTouch -> sfx_secretGas | PlaySound |  | 27 | 1
+
+[info_player_teamspawn] id=464703 name='' position=(14668,15634,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465006 name='' position=(15500,15634,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465004 name='' position=(15500,15698,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465002 name='' position=(15564,15698,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465010 name='' position=(15500,15570,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+[info_player_teamspawn] id=465012 name='' position=(15564,15570,15134)
+  props: angles='0 270 0', spawnflags='511', TeamNum='3'
+
+SERVER COMMAND OUTPUTS:
+  Relay_Level1 / OnTrigger (+12s): ze_map_say {collectors} **Chapter I: Streets**
+  Relay_Level1 / OnTrigger (+0s): ze_map_timer 20
+  Relay_Level2 / OnTrigger (+12s): ze_map_say {collectors} **Chapter II: Rooftops**
+  Relay_Level2 / OnTrigger (+0s): ze_map_timer 20
+  logic_auto / OnMultiNewRound (+5s): ze_map_say {gold} **This map is made by T-Revvington.**
+  logic_auto / OnMultiNewRound (+2s): ze_map_say {gold} **Welcome to ze_ascension_v6.**
+  Relay_Perm_Branch / OnTrigger (+0s): ze_map_say {collectors} ** This gets executed every round now**
+  trigger_teleport_activator_08 / OnStartTouch (+1s): ze_map_say {collectors} **The finale will begin when you press the button. Prepare!**
+  trigger_wincon1 / OnStartTouch (+2s): ze_map_say {collectors} **Humans win.**
+  trigger_nuke / OnStartTouch (+38s): ze_map_say {collectors} **Final Door is now closing.**
+  trigger_nuke / OnStartTouch (+0s): ze_map_say {collectors} **Nuke Button has been pressed.**
+  trigger_nuke / OnStartTouch (+8s): ze_map_timer 30
+  gate_final / OnFullyClosed (+1s): ze_map_say {collectors} **The nuke has dropped. Brace for impact.**
+  trigger_lvl2_bridge_expansion / OnStartTouch (+30s): ze_map_say {collectors} **Bridge has now been fully extended.**
+  trigger_lvl2_bridge_expansion / OnStartTouch (+0s): ze_map_say {collectors} **Bridge will be fully extended in 30 seconds.**
+  trigger_lvl2_bridge_expansion / OnStartTouch (+0s): ze_map_timer 30
+  trigger_helicopter / OnStartTouch (+0s): ze_map_say {collectors} **Helicopter will take off in 60 seconds.**
+  trigger_helicopter / OnStartTouch (+60s): ze_map_say {collectors} **Helicopter is now taking off.**
+  trigger_helicopter / OnStartTouch (+0s): ze_map_timer 60
+  trigger_lvl5_gate_01 / OnStartTouch (+0s): ze_map_say {collectors} **SOMETHING IS HORRIBLY WRONG**
+  trigger_lvl1_gate_01 / OnStartTouch (+30s): ze_map_say {collectors} **Explosives will detonate in 30 seconds.**
+  trigger_lvl1_gate_01 / OnStartTouch (+55s): ze_map_say {collectors} **Explosives will detonate in 5 seconds.**
+  trigger_lvl1_gate_01 / OnStartTouch (+60s): ze_map_say {collectors} **Barricade destroyed! Get to the Tower!**
+  trigger_lvl1_gate_01 / OnStartTouch (+0s): ze_map_say {collectors} **Explosives have been placed. They will explode in 60 seconds.**
+  trigger_lvl1_gate_01 / OnStartTouch (+0s): ze_map_timer 90
+  trigger_lvl1_intro / OnStartTouch (+0s): ze_map_say {collectors} **We need to reach the tower with the bright red lights.**
+  trigger_lvl1_intro / OnStartTouch (+3s): ze_map_say {collectors} **We need to destroy the barricade at the end of the road. Place your explosives.**
+  trigger_lvl1_gate_02 / OnStartTouch (+90s): ze_map_say {collectors} **Tower Gate now opening. Get inside!**
+  trigger_lvl1_gate_02 / OnStartTouch (+85s): ze_map_say {collectors} **Tower Gate opens in 5 seconds.**
+  trigger_lvl1_gate_02 / OnStartTouch (+0s): ze_map_say {collectors} **Tower Gate opens in 90 seconds.**
+  trigger_lvl1_gate_02 / OnStartTouch (+60s): ze_map_say {collectors} **Tower Gate opens in 30 seconds.**
+  trigger_lvl1_gate_02 / OnStartTouch (+30s): ze_map_say {collectors} **Tower Gate opens in 60 seconds.**
+  trigger_lvl1_gate_02 / OnStartTouch (+10s): ze_map_say {collectors} **Zombies can move between tunnels!**
+  trigger_lvl1_gate_02 / OnStartTouch (+0s): ze_map_timer 90
+  trigger_lvl1_gate_03 / OnStartTouch (+0s): ze_map_say {collectors} **The finale will begin when you press the button. Prepare!**
+  trigger_lvl2_gate_02 / OnStartTouch (+30s): ze_map_say {collectors} **Gate 2 has opened.**
+  trigger_lvl2_gate_02 / OnStartTouch (+0s): ze_map_timer 30
+  trigger_woodenplanks_01 / OnStartTouch (+0s): ze_map_say {collectors} **Planks acquired. Planks being placed in 15 seconds.**
+  trigger_woodenplanks_01 / OnStartTouch (+15s): ze_map_say {collectors} **Planks placed.**
+  trigger_lvl2_gate_01 / OnStartTouch (+30s): ze_map_say {collectors} **Gate 1 has opened.**
+  trigger_lvl2_gate_01 / OnStartTouch (+0s): ze_map_timer 30
+
+INTEGRITY HINTS:
+  Output targets not matched to a targetname: 21
+  Treat unmatched targets as review hints; some Source special targets and map conventions are not represented as targetnames.
