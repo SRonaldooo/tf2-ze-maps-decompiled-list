@@ -1,0 +1,1353 @@
+=== ZE MAP LOGIC: ze_no_title_tf2_v1_d ===
+Source: ze_no_title_tf2_v1_d.vmf
+Entities: 388 total; 294 relevant; 327 I/O connections
+SPAWNS: info_player_teamspawn TeamNum=2: 32, info_player_teamspawn TeamNum=3: 32
+
+ENTITY CLASS COUNTS:
+  info_player_teamspawn: 64
+  trigger_teleport: 62
+  trigger_hurt: 46
+  light: 34
+  trigger_once: 28
+  func_breakable: 27
+  info_teleport_destination: 25
+  logic_relay: 10
+  env_sprite: 7
+  func_button: 7
+  func_ladder: 7
+  func_movelinear: 7
+  ambient_generic: 6
+  path_track: 6
+  point_template: 6
+  env_fade: 5
+  func_wall_toggle: 5
+  logic_case: 5
+  func_tracktrain: 3
+  trigger_multiple: 3
+  filter_activator_tfteam: 2
+  func_respawnroom: 2
+  game_round_win: 2
+  game_text: 2
+  info_target: 2
+  logic_timer: 2
+  math_counter: 2
+  trigger_push: 2
+  env_entity_maker: 1
+  env_spritetrail: 1
+  filter_damage_type: 1
+  info_observer_point: 1
+  light_environment: 1
+  point_servercommand: 1
+  team_round_timer: 1
+  trigger_teleport_relative: 1
+  water_lod_control: 1
+
+[ROUND TIMERS]
+
+[logic_timer] id=15448 name='st2_boss_pattern_timer' position=(-14528,11136,-2815)
+  props: UseRandomTime='0', StartDisabled='1', spawnflags='0', RefireTime='12'
+  io: OnTimer -> st2_boss_pattern_case | PickRandomShuffle |  | 0 | -1
+
+[logic_timer] id=17042 name='st2_boss_bullet_timer' position=(-14720,11200,-2815)
+  props: UseRandomTime='0', StartDisabled='1', spawnflags='0', RefireTime='0.2'
+  io: OnTimer -> st2_boss_bullet_case | PickRandom |  | 0 | -1
+
+[team_round_timer] id=22312 name='round_timer' position=(0,-128,9)
+  props: timer_length='600', start_paused='0', show_time_remaining='1', show_in_hud='1', setup_length='10', auto_countdown='0'
+  io: OnFinished -> red_win | RoundWin |  | 0 | -1
+
+[TEAM FILTERS]
+
+[filter_activator_tfteam] id=1000 name='human' position=(0,320,8)
+  props: TeamNum='3', Negated='Allow entities that match criteria'
+
+[filter_activator_tfteam] id=1009 name='zombie' position=(0,384,8)
+  props: TeamNum='2', Negated='Allow entities that match criteria'
+
+[filter_damage_type] id=20185 name='nf' position=(0,447.241,8)
+  props: Negated='1', damagetype='32'
+
+[TELEPORTS]
+
+[trigger_teleport] id=924 name='start_tele' position=(0,0,112)
+  props: target='st1_start_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=1551 name='st1_tele1_hm' position=(-2048,-1856,64)
+  props: target='st1_tele1_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=1573 name='st1_tele1_zm' position=(-2048,-1856,64)
+  props: target='st1_tele1_des', StartDisabled='1', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=1783 name='st1_fall1_zm' position=(-3648,2528,96)
+  props: target='st1_tele1_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=1802 name='st1_fall1_zm' position=(-2784,2528,96)
+  props: target='st1_tele1_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=1808 name='st1_fall1_zm' position=(-4512,2528,96)
+  props: target='st1_tele1_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=1819 name='st1_afk2_1' position=(-3648,2752,384)
+  props: target='st1_afk2_1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=1861 name='st1_afk1' position=(-2048,-768,96)
+  props: target='st1_tele1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=2184 name='st1_tele2_zm' position=(-3648,5952,2240)
+  props: target='st1_tele2_des', StartDisabled='1', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=1927 name='st1_tele2_hm' position=(-3648,5952,2240)
+  props: target='st1_tele2_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=2252 name='st1_afk2_2' position=(-3648,4896,1856)
+  props: target='st1_tele2_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=2630 name='st1_fall2_zm' position=(0,4096,1928)
+  props: target='st1_tele2_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=2785 name='st1_afk3_1' position=(512,4096,2400)
+  props: target='st1_afk3_1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=2833 name='st1_tele3_hm' position=(4608,4032,4160)
+  props: target='st1_afk3_2_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=2860 name='st1_tele3_zm' position=(4608,4032,4160)
+  props: target='st1_afk3_2_des', StartDisabled='1', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=3241 name='st1_afk3_2' position=(2944,4096,4064)
+  props: target='st1_afk3_2_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=3754 name='st1_fall3_zm' position=(2560,-256,108)
+  props: target='st1_afk3_2_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=3833 name='st1_afk4_1' position=(2592,-256,352)
+  props: target='st1_afk4_1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=3949 name='st1_tele4' position=(4544,-256,960)
+  props: target='st1_tele4_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=4117 name='st1_afk4_2' position=(4640,-256,640)
+  props: StartDisabled='1', spawnflags='1'
+  io: OnStartTouch -> st1_tele_case | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=4313 name='st1_fall4_zm' position=(2048,-3072,-1428)
+  props: StartDisabled='0', spawnflags='1', filtername='zombie'
+  io: OnStartTouch -> st1_tele_case | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=4331 name='st1_tele5' position=(2048,-3072,-1284)
+  props: target='st1_tele5_des', StartDisabled='0', spawnflags='1', filtername='human'
+  io: OnStartTouch -> st1_afk5 | Enable |  | 8 | -1
+
+[trigger_teleport] id=4612 name='st1_afk5' position=(2048,-3072,-1024)
+  props: target='st1_tele5_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=7827 name='st1_afk6' position=(2624,-6656,-1792)
+  props: target='st1_afk6_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=7883 name='st1_fall5_zm' position=(2592,-6656,-2190)
+  props: target='st1_fall5_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=8016 name='st1_fall6_zm' position=(5474,-6656,-2196)
+  props: target='st1_afk6_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=8052 name='st1_clear_tele' position=(5910,-6656,-1164)
+  props: target='st1_clear_des', StartDisabled='0', spawnflags='1', filtername='human'
+  io: OnStartTouch -> st1_fail | Disable |  | 0 | -1
+
+[trigger_teleport] id=9490 name='st2_fall1_1_zm' position=(-14848,14880,96)
+  props: target='st2_start_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=9506 name='st2_fall1_2_zm' position=(-14592,14560,96)
+  props: target='st2_start_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=10094 name='st2_afk1' position=(-14624,14720,608)
+  props: target='st2_afk1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=10366 name='st2_afk1' position=(-12320,14880,768)
+  props: target='st2_afk1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=10384 name='st2_afk1' position=(-11936,15616,768)
+  props: target='st2_afk1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=10429 name='st2_tele1_hm' position=(-9920,11840,-320)
+  props: target='st2_tele1_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=10462 name='st2_tele1_zm' position=(-9920,11840,-320)
+  props: target='st2_tele1_des', StartDisabled='1', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=10554 name='st2_afk2' position=(-11008,15520,864)
+  props: target='st2_tele1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=10578 name='st2_afk2' position=(-11008,12768,416)
+  props: target='st2_tele1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=10587 name='st2_afk2' position=(-10240,11840,416)
+  props: target='st2_tele1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=10596 name='st2_afk2' position=(-11008,14560,416)
+  props: target='st2_tele1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=11299 name='st2_fall2_zm' position=(-12256,14784,-472)
+  props: target='st2_fall2_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=11340 name='st2_fall2_zm' position=(-12000,15424,-472)
+  props: target='st2_fall2_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=11390 name='st2_fall3_zm' position=(-10880,9504,-1692)
+  props: target='st2_tele1_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=11908 name='st2_tele2_hm' position=(-11776,10528,-320)
+  props: target='st2_tele2_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=11945 name='st2_tele2_zm' position=(-11776,10528,-320)
+  props: target='st2_tele2_des', StartDisabled='1', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=12021 name='st2_afk3' position=(-9504,9504,-320)
+  props: target='st2_tele2_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=12061 name='st2_afk3' position=(-10816,9504,-832)
+  props: target='st2_tele2_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=12795 name='st2_ele_tele' position=(-7072,6656,-3744)
+  props: target='st2_ele_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=13485 name='st2_fall4_zm' position=(-11808,6752,-3284)
+  props: target='st2_fall4_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=14522 name='st2_tele3_hm' position=(-12224,6752,-2368)
+  props: target='st2_tele3_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=14693 name='st2_boss_fall_zm' position=(-14848,11104,-3284)
+  props: target='st2_tele3_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=14770 name='st2_fall_hm_tele' position=(-14848,11104,-2976)
+  props: target='st2_boss_hm_fall_des', StartDisabled='0', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=15992 name='st2_boss_zway_tele' position=(-14848,11104,-1632)
+  props: StartDisabled='1', spawnflags='1'
+  io: OnStartTouch -> st2_boss_tele_case | PickRandom |  | 0 | -1
+
+[trigger_teleport] id=17724 name='st2_escape_tele1_hm' position=(-14848,11104,-2720)
+  props: target='st2_escape_tele1_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=17759 name='st2_escape_tele1_zm' position=(-14848,11104,-1568)
+  props: target='st2_escape_tele1_des', StartDisabled='1', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=18464 name='st2_fall5_zm' position=(-14336,-544,-3092)
+  props: target='st2_escape_tele1_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=18588 name='st2_afk5' position=(-14336,1952,-2720)
+  props: target='st2_escape_tele1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=18617 name='st2_afk4' position=(-10272,6752,-2688)
+  props: target='st2_tele3_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=19086 name='st2_escape_tele2' position=(-14336,-3648,-2416)
+  props: target='st2_escape_tele2_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=19162 name='st2_afk6' position=(-14336,-2272,-2720)
+  props: target='st2_escape_tele1_des', StartDisabled='1', spawnflags='1'
+
+[trigger_teleport] id=19209 name='st2_escape_tele3' position=(-14336,-5120,-2912)
+  props: target='st2_escape_tele2_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=19387 name='st2_escape_fall2' position=(-13504,-8448,-3264)
+  props: target='st2_escape_tele1_des', StartDisabled='0', spawnflags='1', filtername='zombie'
+
+[trigger_teleport] id=19535 name='st2_clear_tele_hm' position=(-13504,-8448,-2976)
+  props: target='st2_clear_hm_des', StartDisabled='1', spawnflags='1', filtername='human'
+
+[trigger_teleport] id=19551 name='st2_clear_tele_zm' position=(-13504,-8448,-2992)
+  props: target='st2_clear_zm_des', StartDisabled='1', spawnflags='1', filtername='zombie'
+
+[PUSH TRIGGERS]
+
+[trigger_push] id=13929 name='st2_boss_push' position=(-14848,10440,-2720)
+  props: StartDisabled='0', speed='600', spawnflags='1', pushdir='0 90 0', filtername='human', alternateticksfix='0'
+
+[trigger_push] id=15376 name='st2_boss_grav' position=(-14848,10880,-2752)
+  props: StartDisabled='1', speed='300', spawnflags='1', pushdir='0 90 0', alternateticksfix='0'
+
+[HURT TRIGGERS]
+
+[trigger_hurt] id=1758 name='st1_fall1_hm' position=(-3648,2528,104)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=1774 name='st1_fall1_hm' position=(-2784,2528,104)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=1780 name='st1_fall1_hm' position=(-4512,2528,104)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=2610 name='st1_fall2_hm' position=(0,4096,1936)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=3574 name='st1_fall3_hm' position=(2560,-256,116)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=4293 name='st1_fall4_hm' position=(2048,-3072,-1420)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=7867 name='st1_fall5_hm' position=(2592,-6656,-2186)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=7960 name='st1_fail_nuke' position=(5474,-6656,-1616)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=8006 name='st1_fall6_hm' position=(5474,-6656,-2188)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=8065 name='st1_clear_nuke' position=(5474,-6656,-1536)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='500000'
+
+[trigger_hurt] id=9477 name='st2_fall1_1_hm' position=(-14848,14880,96)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=9509 name='st2_fall1_2_hm' position=(-14592,14560,96)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=11206 name='st2_fall2_hm' position=(-12256,14784,-464)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=11263 name='st2_fall2_hm' position=(-12000,15424,-464)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=11362 name='st2_fall3_hm' position=(-10880,9504,-1684)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=13446 name='st2_fall4_hm' position=(-11808,6752,-3276)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=14734 name='st2_fall_hm_hurt' position=(-14848,11104,-2976)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='16384', damagemodel='0', damagecap='20', damage='200'
+
+[trigger_hurt] id=15505 name='st2_boss_laser_hurt' position=(-14848,11984,-2760)
+  props: StartDisabled='0', spawnflags='1', parentname='st2_boss_laser_move', nodmgforce='0', damagetype='16384', damagemodel='0', damagecap='20', damage='100'
+
+[trigger_hurt] id=16666 name='st2_boss_bullet_hurt' position=(-14408,12064,-2760)
+  props: StartDisabled='0', spawnflags='1', parentname='st2_boss_bullet_move', nodmgforce='0', damagetype='16384', damagemodel='0', damagecap='20', damage='40'
+
+[trigger_hurt] id=17195 name='st2_boss_jump_hurt' position=(-14400,10848,-2808)
+  props: StartDisabled='0', spawnflags='1', parentname='st2_boss_jump_move1', nodmgforce='0', damagetype='16384', damagemodel='0', damagecap='20', damage='80'
+
+[trigger_hurt] id=17315 name='st2_boss_down_hurt1' position=(-14848,10688,-1216)
+  props: StartDisabled='0', spawnflags='1', parentname='st2_boss_down1', nodmgforce='0', filtername='human', damagetype='16384', damagemodel='0', damagecap='20', damage='300'
+
+[trigger_hurt] id=17341 name='st2_boss_down_hurt2' position=(-14848,11072,-1216)
+  props: StartDisabled='0', spawnflags='1', parentname='st2_boss_down2', nodmgforce='0', filtername='human', damagetype='16384', damagemodel='0', damagecap='20', damage='300'
+
+[trigger_hurt] id=18436 name='st2_fall5_hm' position=(-14336,-544,-3084)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='1000'
+
+[trigger_hurt] id=19411 name='st2_escape_fall_hurt2' position=(-13504,-8448,-3252)
+  props: StartDisabled='0', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='2000'
+
+[trigger_hurt] id=19516 name='st2_fail_nuke' position=(-13504,-8448,-3008)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', filtername='human', damagetype='0', damagemodel='0', damagecap='20', damage='2000'
+
+[trigger_hurt] id=19658 name='st2_clear_nuke' position=(-14336,-5120,-2816)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='500000'
+
+[trigger_hurt] id=20798 name='admin_nuke' position=(0,0,128.5)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20848 name='admin_nuke' position=(-2048,-768,128)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20857 name='admin_nuke' position=(-5632,-2048,-768)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20864 name='admin_nuke' position=(-5632,-4096,-768)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20869 name='admin_nuke' position=(-3648,3840,1344)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20878 name='admin_nuke' position=(1856,4096,2912)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20887 name='admin_nuke' position=(3584,-256,672)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20896 name='admin_nuke' position=(2048,-3072,-960)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20908 name='admin_nuke' position=(3360,-6656,-1472)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20917 name='admin_nuke' position=(0,0,920)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20926 name='admin_nuke' position=(-14624,14720,768)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20935 name='admin_nuke' position=(-12320,15136,768)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20944 name='admin_nuke' position=(-11008,13728,480)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20953 name='admin_nuke' position=(-10240,11840,480)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20962 name='admin_nuke' position=(-10592,9504,-1024)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20972 name='admin_nuke' position=(-9248,6752,-2784)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20981 name='admin_nuke' position=(-14848,11104,-2984)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20990 name='admin_nuke' position=(-14336,384,-2768)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=20999 name='admin_nuke' position=(-14336,-5120,-2696)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[trigger_hurt] id=21111 name='admin_nuke' position=(-13504,-8448,-2912)
+  props: StartDisabled='1', spawnflags='1', nodmgforce='0', damagetype='0', damagemodel='0', damagecap='20', damage='50000'
+
+[STAGE / ROUND LOGIC]
+
+[logic_case] id=494 name='level_case' position=(126.305,-127.312,833)
+  props: Case02='2', Case01='1'
+  io: OnCase01 -> cmd | Command | say ***STAGE 1*** | 2 | 1
+  io: OnCase01 -> cmd | Command | say ***White is Floor and Wall*** | 5 | 1
+  io: OnCase02 -> cmd | Command | say ***STAGE 2*** | 2 | 1
+  io: OnCase02 -> start_tele | AddOutput | target st2_start_des | 0 | -1
+
+[logic_relay] id=498 name='level_relay' position=(-2.1025,-127.241,833)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnSpawn -> level_initcounter | FireUser1 |  | 0 | 1
+  io: OnSpawn -> level_counter | GetValue |  | 0.02 | 1
+
+[math_counter] id=500 name='level_counter' position=(130.708,-63.5255,833)
+  props: startvalue='1', StartDisabled='0', min='1', max='2'
+  io: OnGetValue -> level_case | InValue |  | 0 | -1
+
+[logic_case] id=4347 name='st1_tele_case' position=(3201.92,-2762.01,-1215)
+  io: OnCase01 -> !activator | AddOutput | origin 3328 -3072 -1024 | 0 | -1
+  io: OnCase02 -> !activator | AddOutput | origin 2048 -1792 -1024 | 0 | -1
+  io: OnCase03 -> !activator | AddOutput | origin 768 -3072 -1024 | 0 | -1
+  io: OnCase04 -> !activator | AddOutput | origin 2048 -4352 -1024 | 0 | -1
+
+[math_counter] id=14008 name='st2_boss_hp' position=(-14526.8,11200.9,-2815)
+  props: startvalue='500', StartDisabled='0', min='0', max='30000'
+  io: OnHitMin -> st2_boss | Break |  | 0 | -1
+
+[logic_relay] id=14084 name='st2_boss_fail_relay' position=(-14592,11200,-2815)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnTrigger -> cmd | Command | say ***20 seconds*** | 100 | 1
+  io: OnTrigger -> cmd | Command | say ***FAIL*** | 120 | 1
+  io: OnTrigger -> st2_boss_zone | Break |  | 120 | -1
+
+[logic_case] id=15421 name='st2_boss_pattern_case' position=(-14592,11136,-2815)
+  io: OnCase01 -> cmd | Command | say ***Hold S Key when Gravity is running*** | 1 | -1
+  io: OnCase01 -> cmd | Command | say ***3*** | 2 | -1
+  io: OnCase01 -> cmd | Command | say ***2*** | 3 | -1
+  io: OnCase01 -> cmd | Command | say ***1*** | 4 | -1
+  io: OnCase01 -> st2_boss_grav | Enable |  | 4 | -1
+  io: OnCase01 -> st2_boss_grav_toggle | Toggle |  | 4 | -1
+  io: OnCase01 -> st2_boss_grav | Disable |  | 8 | -1
+  io: OnCase01 -> st2_boss_grav_toggle | Toggle |  | 9 | -1
+  io: OnCase02 -> cmd | Command | say ***Upper Laser*** | 0 | -1
+  io: OnCase02 -> cmd | Command | say ***Triggered twice*** | 2 | -1
+  io: OnCase02 -> cmd | Command | say ***Crouch*** | 1 | -1
+  io: OnCase02 -> st2_boss_laser_temp | ForceSpawn |  | 4 | -1
+  io: OnCase02 -> st2_boss_laser_temp | ForceSpawn |  | 6 | -1
+  io: OnCase03 -> cmd | Command | say ***Zombies are coming from behind you*** | 0 | -1
+  io: OnCase03 -> st2_boss_zway | Toggle |  | 0.5 | -1
+  io: OnCase03 -> st2_boss_zway_fade | Fade |  | 0.5 | -1
+  io: OnCase03 -> st2_boss_zway_tele | Enable |  | 0.6 | -1
+  io: OnCase03 -> st2_boss_zway_tele | Disable |  | 7.8 | -1
+  io: OnCase03 -> st2_boss_zway | Toggle |  | 8 | -1
+  io: OnCase04 -> cmd | Command | say ***Plasma bullet*** | 0 | -1
+  io: OnCase04 -> st2_boss_bullet_timer | Enable |  | 1 | -1
+  io: OnCase04 -> st2_boss_bullet_timer | Disable |  | 9 | -1
+  io: OnCase05 -> cmd | Command | say ***Get ready to jump*** | 0 | -1
+  io: OnCase05 -> st2_boss_jump_tem | ForceSpawn |  | 1 | -1
+  io: OnCase05 -> st2_boss_jump_krelay | Trigger |  | 8 | -1
+  io: OnCase06 -> cmd | Command | say ***Go to the Front Hurry!!*** | 0 | -1
+  io: OnCase06 -> st2_boss_down_temp1 | ForceSpawn |  | 2 | -1
+  io: OnCase06 -> cmd | Command | say ***Go to the Back Hurry!!*** | 5 | -1
+  io: OnCase06 -> st2_boss_down_temp2 | ForceSpawn |  | 7 | -1
+  io: OnCase01 -> cmd | Command | say ***Gravity*** | 0 | -1
+
+[logic_case] id=16034 name='st2_boss_tele_case' position=(-15572.9,10365.8,-1727)
+  io: OnCase01 -> !activator | AddOutput | origin -15712 9568 -2656 | 0 | -1
+  io: OnCase02 -> !activator | AddOutput | origin -13984 9568 -2656 | 0 | -1
+
+[logic_relay] id=16693 name='st2_boss_bullet_relay' position=(-14408,12040,-2744)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnSpawn -> !self | Kill |  | 0 | -1
+  io: OnSpawn -> st2_boss_bullet_move | Open |  | 0.1 | -1
+  io: OnSpawn -> st2_boss_bullet_spri | Setscale | 1 | 0.1 | -1
+  io: OnSpawn -> st2_boss_bullet_spr | ShowSprite |  | 0.1 | -1
+
+[logic_case] id=16811 name='st2_boss_bullet_case' position=(-14656,11200,-2815)
+  io: OnCase01 -> st2_boss_bullet_maker | AddOutput | origin -14496 12000 -2784 | 0 | -1
+  io: OnCase01 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase02 -> st2_boss_bullet_maker | AddOutput | origin -14560 12000 -2784 | 0 | -1
+  io: OnCase03 -> st2_boss_bullet_maker | AddOutput | origin -14624 12000 -2784 | 0 | -1
+  io: OnCase04 -> st2_boss_bullet_maker | AddOutput | origin -14688 12000 -2784 | 0 | -1
+  io: OnCase05 -> st2_boss_bullet_maker | AddOutput | origin -14752 12000 -2784 | 0 | -1
+  io: OnCase06 -> st2_boss_bullet_maker | AddOutput | origin -14816 12000 -2784 | 0 | -1
+  io: OnCase07 -> st2_boss_bullet_maker | AddOutput | origin -14880 12000 -2784 | 0 | -1
+  io: OnCase08 -> st2_boss_bullet_maker | AddOutput | origin -14944 12000 -2784 | 0 | -1
+  io: OnCase09 -> st2_boss_bullet_maker | AddOutput | origin -15008 12000 -2784 | 0 | -1
+  io: OnCase10 -> st2_boss_bullet_maker | AddOutput | origin -15072 12000 -2784 | 0 | -1
+  io: OnCase11 -> st2_boss_bullet_maker | AddOutput | origin -15136 12000 -2784 | 0 | -1
+  io: OnCase12 -> st2_boss_bullet_maker | AddOutput | origin -15200 12000 -2784 | 0 | -1
+  io: OnCase02 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase03 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase04 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase05 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase06 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase07 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase08 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase09 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase10 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase11 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+  io: OnCase12 -> st2_boss_bullet_maker | ForceSpawn |  | 0.05 | -1
+
+[logic_relay] id=17208 name='st2_boss_jump_relay' position=(-14376,11296,-2775)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnSpawn -> !self | Kill |  | 0 | -1
+  io: OnSpawn -> st2_boss_jump_move1 | Open |  | 0 | -1
+
+[logic_relay] id=17230 name='st2_boss_jump_krelay' position=(-14424,11296,-2775)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnTrigger -> st2_boss_jump_move1 | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_jump_hurt | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_jump | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_jump_move2 | Kill |  | 0 | -1
+
+[logic_relay] id=17395 name='st2_boss_down_relay1' position=(-14848,10688,-1151)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnSpawn -> !self | Kill |  | 0 | -1
+  io: OnSpawn -> st2_boss_down1 | Open |  | 0 | -1
+
+[logic_relay] id=17410 name='st2_boss_down_relay2' position=(-14848,11072,-1151)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnSpawn -> !self | Kill |  | 0 | -1
+  io: OnSpawn -> st2_boss_down2 | Open |  | 0 | -1
+
+[logic_relay] id=17646 name='st2_escape_relay' position=(-14528,4480,-2880)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnTrigger -> natu | PlaySound |  | 0 | -1
+  io: OnTrigger -> natu | Volume | 10 | 0.01 | -1
+  io: OnTrigger -> st2_escape_tele1_hm | Enable |  | 5 | -1
+  io: OnTrigger -> st2_escape_tele1_zm | Enable |  | 13 | -1
+  io: OnTrigger -> st2_escape_wall1 | Toggle |  | 33 | -1
+  io: OnTrigger -> st2_escpae_fade | Fade |  | 33 | -1
+  io: OnTrigger -> st2_escape_wall2 | Toggle |  | 55 | -1
+  io: OnTrigger -> st2_escpae_fade | Fade |  | 55 | -1
+  io: OnTrigger -> st2_escape_wall3 | Toggle |  | 77 | -1
+  io: OnTrigger -> st2_escpae_fade | Fade |  | 77 | -1
+  io: OnTrigger -> st2_escape_tele1_des | AddOutput | origin -14336 2816 -2856 | 43 | -1
+  io: OnTrigger -> st2_escape_tele1_des | AddOutput | origin -14336 -1600 -2464 | 88 | -1
+  io: OnTrigger -> st2_afk5 | Enable |  | 88.5 | -1
+  io: OnTrigger -> cmd | Command | say ***15 seconds*** | 100 | -1
+  io: OnTrigger -> cmd | Command | say ***5 seconds*** | 110 | -1
+  io: OnTrigger -> st2_escape_tele2 | Enable |  | 115 | -1
+  io: OnTrigger -> st2_final_fade1 | Fade |  | 117 | -1
+  io: OnTrigger -> st2_escape_tele2_des | AddOutput | origin -13504 -9344 -2944 | 120 | -1
+  io: OnTrigger -> st2_escape_tele1_des | AddOutput | origin -13504 -7360 -2944 | 120 | -1
+  io: OnTrigger -> st2_afk6 | Enable |  | 121 | -1
+  io: OnTrigger -> st2_escape_tele3 | Enable |  | 121 | -1
+  io: OnTrigger -> cmd | Command | say ***Protect the white cube*** | 122 | -1
+  io: OnTrigger -> cmd | Command | say ***20 seconds*** | 147 | -1
+  io: OnTrigger -> cmd | Command | say ***10 seconds*** | 157 | -1
+  io: OnTrigger -> st2_clear_fade | Fade |  | 162 | -1
+  io: OnTrigger -> st2_clear_tele_zm | Enable |  | 166 | -1
+  io: OnTrigger -> st2_clear_tele_hm | Enable |  | 167 | -1
+  io: OnTrigger -> st2_fail_trigger | Disable |  | 167 | -1
+
+[logic_relay] id=17670 name='st2_boss_clear_krelay' position=(-14784,11200.2,-2815)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnTrigger -> st2_boss_bullet_maker | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_laser_temp | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_grav | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_grav_toggle | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_zway_tele | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_zway | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_jump_krelay | Trigger |  | 0 | -1
+  io: OnTrigger -> st2_boss_jump_tem | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_down_temp1 | Kill |  | 0 | -1
+  io: OnTrigger -> st2_boss_down_temp2 | Kill |  | 0 | -1
+
+[logic_relay] id=21720 name='st2_boss_laser_relay' position=(-14400,11968,-2751)
+  props: StartDisabled='0', spawnflags='0'
+  io: OnSpawn -> !self | Kill |  | 0 | -1
+  io: OnSpawn -> st2_boss_laser_move | Open |  | 0 | -1
+
+[game_round_win] id=22228 name='red_win' position=(0,0,8.99999)
+  props: TeamNum='2', force_map_reset='1'
+
+[game_round_win] id=22326 name='blue_win' position=(0,-64,8.99999)
+  props: TeamNum='3', force_map_reset='1'
+
+[OTHER RELEVANT GAMEPLAY ENTITIES]
+
+[info_player_teamspawn] id=19 name='' position=(-512,448,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=23 name='' position=(-512,320,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=25 name='' position=(-512,192,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=27 name='' position=(-512,64,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=29 name='' position=(-512,-64,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=33 name='' position=(-512,-192,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=35 name='' position=(-512,-320,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=37 name='' position=(-512,-448,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=39 name='' position=(-384,448,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=41 name='' position=(-256,448,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=43 name='' position=(-128,448,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=47 name='' position=(128,448,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=49 name='' position=(256,448,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=51 name='' position=(384,448,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=73 name='' position=(512,448,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=89 name='' position=(-384,320,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=91 name='' position=(-256,320,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=93 name='' position=(-128,320,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=97 name='' position=(128,320,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=99 name='' position=(256,320,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=101 name='' position=(384,320,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=103 name='' position=(512,320,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=105 name='' position=(-384,192,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=107 name='' position=(-256,192,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=109 name='' position=(-128,192,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=113 name='' position=(128,192,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=115 name='' position=(256,192,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=119 name='' position=(384,192,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=121 name='' position=(512,192,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=123 name='' position=(-384,64,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=125 name='' position=(-256,64,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=127 name='' position=(-128,64,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=131 name='' position=(128,64,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=133 name='' position=(256,64,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=135 name='' position=(384,64,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=137 name='' position=(512,64,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=139 name='' position=(-384,-64,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=141 name='' position=(-256,-64,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=143 name='' position=(-128,-64,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=147 name='' position=(128,-64,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=149 name='' position=(256,-64,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=151 name='' position=(384,-64,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=153 name='' position=(512,-64,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=155 name='' position=(-384,-192,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=157 name='' position=(-256,-192,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=159 name='' position=(-128,-192,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=163 name='' position=(128,-192,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=165 name='' position=(256,-192,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=167 name='' position=(384,-192,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=169 name='' position=(512,-192,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=171 name='' position=(-384,-320,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=173 name='' position=(-256,-320,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=175 name='' position=(-128,-320,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=179 name='' position=(128,-320,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=181 name='' position=(256,-320,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=183 name='' position=(384,-320,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=185 name='' position=(512,-320,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=187 name='' position=(-384,-448,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=189 name='' position=(-256,-448,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=191 name='' position=(-128,-448,1)
+  props: TeamNum='2', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 0 0'
+
+[info_player_teamspawn] id=195 name='' position=(128,-448,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=197 name='' position=(384,-448,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=201 name='' position=(512,-448,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[info_player_teamspawn] id=203 name='' position=(256,-448,1)
+  props: TeamNum='3', StartDisabled='0', SpawnMode='0', spawnflags='0', MatchSummary='0', angles='0 180 0'
+
+[point_servercommand] id=391 name='cmd' position=(0,256,8)
+
+[game_text] id=411 name='map' position=(0,192,8)
+  props: y='0.3', x='-1', spawnflags='1', message='MAP BY KizanFlandre', holdtime='5', fxtime='0.25', fadeout='0.5', fadein='1.5', effect='0', color2='240 110 0', color='0 0 255', channel='3'
+
+[trigger_once] id=432 name='start_tri' position=(0,0,96)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> cmd | Command | say ***10 seconds*** | 0 | 1
+  io: OnTrigger -> map | Display |  | 0 | -1
+  io: OnTrigger -> cmd | Command | say ***Thanks to Hestia reflelia*** | 7 | 7
+  io: OnTrigger -> cmd | Command | say ***DJ_tusla Aoba Dus?K P0P*** | 8 | 0
+  io: OnTrigger -> start_tele | Enable |  | 10 | -1
+  io: OnTrigger -> cmd | Command | say ***And you playing this map*** | 9 | 0
+  io: OnTrigger -> port | Display |  | 0 | -1
+
+[info_target] id=496 name='level_initcounter' position=(62.406,-126.546,833)
+  props: spawnflags='0', angles='0 0 0'
+  io: OnUser1 -> level_counter_template | ForceSpawn |  | 0 | 1
+  io: OnUser1 -> level_counter | AddOutput | classname info_target | 0.03 | 1
+  io: OnUser1 -> !self | Kill |  | 0.06 | 1
+
+[point_template] id=502 name='level_counter_template' position=(64,-59.9374,840)
+  props: Template01='level_counter', spawnflags='2'
+
+[func_button] id=632 name='level1_button' position=(-128,-64,880)
+  props: wait='3', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='10', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> !self | Lock |  | 0 | -1
+  io: OnPressed -> cmd | Command | say ***Someone pressed STAGE1 button in Admin room*** | 0 | 1
+  io: OnPressed -> level2_button | Lock |  | 0 | -1
+  io: OnPressed -> level_counter | SetValue | 1 | 0 | -1
+  io: OnPressed -> cmd | Command | say ***Round will restart in 5 seconds*** | 2 | 1
+  io: OnPressed -> admin_nuke | Enable |  | 7 | -1
+
+[func_button] id=692 name='level2_button' position=(-128,64,880)
+  props: wait='3', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='10', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> !self | Lock |  | 0 | -1
+  io: OnPressed -> cmd | Command | say ***Someone pressed STAGE2 button in Admin room*** | 0 | 1
+  io: OnPressed -> level1_button | Lock |  | 0 | -1
+  io: OnPressed -> level_counter | SetValue | 2 | 0 | -1
+  io: OnPressed -> admin_nuke | Enable |  | 7 | -1
+  io: OnPressed -> cmd | Command | say ***Round will restart in 5 seconds*** | 2 | 1
+
+[trigger_once] id=1061 name='st1_bgm_start' position=(-2048,384,96)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> pride | PlaySound |  | 0 | -1
+  io: OnStartTouch -> pride | Volume | 10 | 0 | -1
+
+[trigger_once] id=1292 name='st1_black' position=(-2048,-384,64)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***Black is Door or Teleport*** | 0 | 1
+
+[func_breakable] id=1318 name='st1_door1' position=(-2048,-1216,160)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=1334 name='st1_door1_tri' position=(-2048,-1120,64)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***15 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 10 | 1
+  io: OnStartTouch -> st1_door1 | Break |  | 15 | -1
+
+[trigger_once] id=1358 name='st1_door1_tri' position=(-2048,-1504,64)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***20 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 15 | 1
+  io: OnStartTouch -> st1_tele1_hm | Enable |  | 20 | -1
+  io: OnStartTouch -> st1_tele1_zm | Enable |  | 25 | -1
+
+[trigger_once] id=1602 name='st1_b_e' position=(-3648,1728,384)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***And black is the elevator*** | 0 | 1
+
+[func_button] id=1627 name='st1_button1' position=(-3648,3520,304)
+  props: wait='3', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='10', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> !self | Lock |  | 0 | -1
+  io: OnPressed -> cmd | Command | say ***25 seconds*** | 0 | 1
+  io: OnPressed -> cmd | Command | say ***15 seconds*** | 10 | 1
+  io: OnPressed -> cmd | Command | say ***5 seconds*** | 20 | 1
+  io: OnPressed -> st1_ele1 | StartForward |  | 25 | -1
+  io: OnPressed -> st1_afk1 | Enable |  | 0 | -1
+
+[func_tracktrain] id=1667 name='st1_ele1' position=(-3648,3840,272)
+  props: wheels='50', volume='10', velocitytype='0', target='st1_ele1_track1', startspeed='100', speed='0', spawnflags='531', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', orientationtype='1', MoveSoundMinTime='0', MoveSoundMinPitch='60', MoveSoundMaxTime='0', MoveSoundMaxPitch='200', ManualSpeedChanges='0', ManualDecelSpeed='0', ManualAccelSpeed='0', height='0', dmg='0', disableshadows='0', disablereceiveshadows='0', bank='0'
+
+[trigger_once] id=1698 name='st1_marble' position=(-3648,3136,320)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***Marble is button*** | 0 | 1
+
+[trigger_once] id=1736 name='st1_pink' position=(-3648,3840,1216)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***Pink is a ladder*** | 0 | 1
+  io: OnStartTouch -> st1_afk2_1 | Enable |  | 8 | -1
+
+[trigger_once] id=1901 name='st1_tele2_tri' position=(-3648,5440,2240)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***30 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***15 seconds*** | 15 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 25 | 1
+  io: OnStartTouch -> st1_tele2_hm | Enable |  | 30 | -1
+  io: OnStartTouch -> st1_tele2_zm | Enable |  | 35 | -1
+  io: OnStartTouch -> st1_afk2_2 | Enable |  | 40 | -1
+
+[func_breakable] id=2521 name='st1_door2' position=(2048,4096,3904)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=2569 name='st1_door2_tri' position=(1760,4096,3616)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***40 seconds*** | 0 | 1
+  io: OnStartTouch -> pride | StopSound |  | 0 | -1
+  io: OnStartTouch -> pride | Volume | 0 | 0 | -1
+  io: OnStartTouch -> collapse | PlaySound |  | 1 | -1
+  io: OnStartTouch -> collapse | Volume | 10 | 1.1 | -1
+  io: OnStartTouch -> cmd | Command | say ***20 seconds*** | 20 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 35 | 1
+  io: OnStartTouch -> st1_door2 | Break |  | 40 | -1
+
+[trigger_once] id=2750 name='st1_tele3_tri' position=(4352,4032,4160)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> st1_afk3_1 | Enable |  | 5 | -1
+  io: OnStartTouch -> cmd | Command | say ***30 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 25 | 1
+  io: OnStartTouch -> cmd | Command | say ***15 seconds*** | 15 | 1
+  io: OnStartTouch -> st1_tele3_zm | Enable |  | 37 | -1
+  io: OnStartTouch -> st1_tele3_hm | Enable |  | 30 | -1
+
+[trigger_once] id=3211 name='st1_trap' position=(1792,-256,320)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***Wood is a Trap*** | 0 | 1
+  io: OnStartTouch -> st1_afk3_2 | Enable |  | 10 | -1
+
+[func_breakable] id=3377 name='' position=(2880,256,224)
+  props: spawnobject='0', spawnflags='2', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='1', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=3387 name='' position=(2240,256,224)
+  props: spawnobject='0', spawnflags='2', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='1', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=3390 name='' position=(2368,-256,224)
+  props: spawnobject='0', spawnflags='2', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='1', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=3393 name='' position=(2752,-256,224)
+  props: spawnobject='0', spawnflags='2', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='1', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=3396 name='' position=(2112,-768,224)
+  props: spawnobject='0', spawnflags='2', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='1', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=3399 name='' position=(3008,-768,224)
+  props: spawnobject='0', spawnflags='2', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='1', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=3771 name='st1_door3' position=(3712,-256,384)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=3789 name='st1_door3_tri' position=(3136,-256,320)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***20 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 15 | 1
+  io: OnStartTouch -> st1_door3 | Break |  | 20 | -1
+  io: OnStartTouch -> st1_afk4_1 | Enable |  | 35 | -1
+
+[func_breakable] id=3891 name='' position=(4672,-256,544)
+  props: spawnobject='0', spawnflags='2', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='1', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=4017 name='st1_tele4_tri' position=(4416,-256,992)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***30 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***15 seconds*** | 15 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 25 | 1
+  io: OnStartTouch -> st1_tele4 | Enable |  | 30 | -1
+  io: OnStartTouch -> st1_afk4_2 | Enable |  | 40 | -1
+
+[trigger_once] id=4208 name='st1_door4_tri' position=(2048,-3072,-1088)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***Defend this position*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***40 seconds*** | 10 | 1
+  io: OnStartTouch -> cmd | Command | say ***20 seconds*** | 30 | 1
+  io: OnStartTouch -> cmd | Command | say ***10 seconds*** | 40 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 45 | 1
+  io: OnStartTouch -> st1_door4 | Break |  | 50 | -1
+
+[func_breakable] id=4234 name='st1_door4' position=(2048,-3072,-1248)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+  io: OnBreak -> collapse | StopSound |  | 0 | -1
+  io: OnBreak -> collapse | Volume | 0 | 0.01 | -1
+
+[func_breakable] id=4682 name='st1_door5' position=(4704,-6656,-1788)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=7723 name='st1_final_tri' position=(672,-6656,1056)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> code | PlaySound |  | 0 | -1
+  io: OnStartTouch -> code | Volume | 10 | 0 | -1
+  io: OnStartTouch -> st1_door5 | Break |  | 45 | -1
+  io: OnStartTouch -> cmd | Command | say ***30 seconds*** | 46 | 1
+  io: OnStartTouch -> cmd | Command | say ***15 seconds*** | 61 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 71 | 1
+  io: OnStartTouch -> st1_afk6 | Enable |  | 69 | -1
+  io: OnStartTouch -> st1_final_ele | StartForward |  | 76 | -1
+
+[func_tracktrain] id=7848 name='st1_final_ele' position=(5916,-6656,-2078)
+  props: wheels='50', volume='10', velocitytype='0', target='st1_final_ele_track1', startspeed='100', speed='0', spawnflags='531', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', orientationtype='1', MoveSoundMinTime='0', MoveSoundMinPitch='60', MoveSoundMaxTime='0', MoveSoundMaxPitch='200', ManualSpeedChanges='0', ManualDecelSpeed='0', ManualAccelSpeed='0', height='0', dmg='0', disableshadows='0', disablereceiveshadows='0', bank='0'
+
+[trigger_once] id=7939 name='st1_fail' position=(5910,-6656,-1492)
+  props: StartDisabled='0', spawnflags='1', filtername='zombie'
+  io: OnStartTouch -> cmd | Command | say ***FAIL*** | 0 | 1
+  io: OnStartTouch -> st1_fail_nuke | Enable |  | 0.05 | -1
+  io: OnStartTouch -> st1_clear_tele | Disable |  | 0.01 | -1
+  io: OnStartTouch -> red_win | RoundWin |  | 0.05 | -1
+
+[trigger_once] id=8434 name='st1_clear_tri' position=(-5632,-2048,-864)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> cmd | Command | say ***STAGE 1 Complete*** | 0 | 1
+  io: OnTrigger -> map | Display |  | 0 | -1
+  io: OnTrigger -> cmd | Command | say ***MAP BY Kizan Flandre*** | 3 | 1
+  io: OnTrigger -> level_counter | SetValue | 2 | 5 | -1
+  io: OnTrigger -> st1_clear_nuke | Enable |  | 7 | -1
+  io: OnTrigger -> blue_win | RoundWin |  | 5 | -1
+  io: OnTrigger -> port | Display |  | 0 | -1
+
+[func_breakable] id=9075 name='' position=(-14848,14912,160)
+  props: spawnobject='0', spawnflags='2', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='1', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=9084 name='' position=(-14592,14528,160)
+  props: spawnobject='0', spawnflags='2', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='1', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=9541 name='st2_door1_tri' position=(-13408,14720,640)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***20 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 15 | 1
+  io: OnStartTouch -> st2_door1 | Break |  | 20 | -1
+
+[func_breakable] id=9552 name='st2_door1' position=(-13344,14720,672)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=9659 name='st2_start_tri' position=(-15616,14720,320)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***Remember wood is a trap*** | 0 | 1
+  io: OnStartTouch -> xist | PlaySound |  | 0 | -1
+  io: OnStartTouch -> xist | Volume | 10 | 0.01 | -1
+
+[trigger_once] id=9938 name='st2_door2_tri' position=(-11552,15520,640)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***25 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 20 | 1
+  io: OnStartTouch -> st2_door2 | Break |  | 25 | -1
+  io: OnStartTouch -> st2_afk1 | Enable |  | 35 | -1
+
+[func_breakable] id=9960 name='st2_door2' position=(-11392,15392,704)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=10486 name='st2_tele1_tri' position=(-10048,11840,-320)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***30 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***15 seconds*** | 15 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 25 | 1
+  io: OnStartTouch -> st2_tele1_hm | Enable |  | 30 | -1
+  io: OnStartTouch -> st2_tele1_zm | Enable |  | 36 | -1
+  io: OnStartTouch -> st2_afk2 | Enable |  | 40 | -1
+
+[trigger_once] id=11435 name='st2_door3_tri' position=(-9504,8544,-512)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***15 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 10 | 1
+  io: OnStartTouch -> st2_door3 | Break |  | 15 | -1
+
+[func_breakable] id=11446 name='st2_door3' position=(-9792,8512,-512)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=11457 name='st2_door3_sc' position=(-9792,10528,-224)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=11490 name='st2_tele2_tri' position=(-11648,10528,-320)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> cmd | Command | say ***25 seconds*** | 0 | 1
+  io: OnStartTouch -> cmd | Command | say ***5 seconds*** | 20 | 1
+  io: OnStartTouch -> st2_door3_sc | Break |  | 10 | -1
+  io: OnStartTouch -> st2_tele2_hm | Enable |  | 25 | -1
+  io: OnStartTouch -> st2_tele2_zm | Enable |  | 30 | -1
+
+[func_tracktrain] id=11980 name='st2_ele' position=(-8096,6656,-4096)
+  props: wheels='50', volume='10', velocitytype='0', target='st2_ele_track1', startspeed='100', speed='0', spawnflags='531', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', orientationtype='1', MoveSoundMinTime='0', MoveSoundMinPitch='60', MoveSoundMaxTime='0', MoveSoundMaxPitch='200', ManualSpeedChanges='0', ManualDecelSpeed='0', ManualAccelSpeed='0', height='0', dmg='0', disableshadows='0', disablereceiveshadows='0', bank='0'
+
+[func_button] id=12001 name='st2_button1' position=(-7664,6656,-3984)
+  props: wait='3', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='10', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> !self | Lock |  | 0 | -1
+  io: OnPressed -> st2_afk3 | Enable |  | 0 | -1
+  io: OnPressed -> cmd | Command | say ***20 seconds*** | 0 | 1
+  io: OnPressed -> cmd | Command | say ***5 seconds*** | 15 | 1
+  io: OnPressed -> st2_ele | StartForward |  | 20 | -1
+
+[func_button] id=12195 name='st2_button2_1' position=(-11840,6192,-2896)
+  props: wait='3', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='10', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> !self | Lock |  | 0 | -1
+  io: OnPressed -> cmd | Command | say ***10 seconds*** | 0 | 1
+  io: OnPressed -> st2_door4_1 | Break |  | 10 | -1
+  io: OnPressed -> st2_train1 | HideSprite |  | 10 | -1
+  io: OnPressed -> st2_train2 | ShowSprite |  | 10 | -1
+
+[func_button] id=12716 name='st2_button2_2' position=(-12784,7872,-2384)
+  props: wait='3', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='10', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> !self | Lock |  | 0 | -1
+  io: OnPressed -> cmd | Command | say ***10 seconds*** | 0 | 1
+  io: OnPressed -> st2_door4_2 | Break |  | 10 | -1
+  io: OnPressed -> st2_train2 | HideSprite |  | 10 | -1
+  io: OnPressed -> st2_train3 | ShowSprite |  | 10 | -1
+
+[func_button] id=12742 name='st2_button2_3' position=(-12480,6752,-2384)
+  props: wait='3', unlocked_sound='0', unlocked_sentence='0', speed='5', spawnflags='1025', sounds='10', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedir='0 0 0', locked_sound='0', locked_sentence='0', lip='0', health='0', disablereceiveshadows='0'
+  io: OnPressed -> !self | Lock |  | 0 | -1
+  io: OnPressed -> cmd | Command | say ***25 seconds*** | 0 | 1
+  io: OnPressed -> st2_train3 | HideSprite |  | 5 | -1
+  io: OnPressed -> st2_door4_3 | Break |  | 0 | -1
+  io: OnPressed -> cmd | Command | say ***15 seconds*** | 10 | 1
+  io: OnPressed -> cmd | Command | say ***5 seconds*** | 20 | 1
+  io: OnPressed -> st2_tele3_hm | Enable |  | 25 | -1
+  io: OnPressed -> st2_afk4 | Enable |  | 30 | -1
+
+[func_breakable] id=12865 name='st2_door4_1' position=(-11296,7936,-2688)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=12882 name='st2_door4_2' position=(-12336,5520,-2688)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=12895 name='st2_door4_3' position=(-12512,7712,-2304)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=12915 name='st2_4th_tri' position=(-10752,6656,-2496)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> st2_train1 | ShowSprite |  | 0 | -1
+
+[func_breakable] id=13875 name='st2_boss_ready1' position=(-14848,9952,-2752)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=13914 name='st2_door5' position=(-14848,10432,-2720)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_multiple] id=13957 name='st2_boss_hp_counter' position=(-14848,10400,-2720)
+  props: wait='1', StartDisabled='0', spawnflags='1', filtername='human'
+  io: OnStartTouch -> !activator | AddOutput | health 200 | 0 | -1
+  io: OnStartTouch -> st2_boss_hp | Add | 500 | 0 | -1
+
+[func_breakable] id=14031 name='st2_boss_ready2' position=(-14848,11296,-2432)
+  props: spawnobject='0', spawnflags='2049', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='1', disablereceiveshadows='1'
+
+[func_breakable] id=14098 name='st2_boss_zone' position=(-14848,10880,-2848)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[func_breakable] id=14481 name='st2_boss' position=(-14848,11840,-2367.98)
+  props: spawnobject='0', spawnflags='0', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='8', health='99999999', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0', damagefilter='zombie'
+  io: OnHealthChanged -> st2_boss_hp | Subtract | 1 | 0 | -1
+  io: OnBreak -> st2_boss_pattern_timer | Disable |  | 0 | -1
+  io: OnBreak -> st2_boss_fail_relay | CancelPending |  | 0 | -1
+  io: OnBreak -> tearvid | StopSound |  | 0 | -1
+  io: OnBreak -> tearvid | Volume | 0 | 0 | -1
+  io: OnBreak -> st2_boss_clear_krelay | Trigger |  | 0 | -1
+  io: OnBreak -> st2_escape_relay | Trigger |  | 0 | -1
+
+[trigger_once] id=14583 name='st2_boss_tri' position=(-14848,9536,-2712)
+  props: StartDisabled='0', spawnflags='1', filtername='human'
+  io: OnTrigger -> xist | FadeOut | 4 | 0 | -1
+  io: OnTrigger -> st2_door5 | Break |  | 10 | -1
+  io: OnTrigger -> tearvid | PlaySound |  | 10 | 1
+  io: OnTrigger -> tearvid | Volume | 10 | 10 | 1
+  io: OnTrigger -> st2_boss_ready1 | Break |  | 20 | -1
+  io: OnTrigger -> st2_boss_hp_counter | Disable |  | 20 | -1
+  io: OnTrigger -> st2_boss_push | Disable |  | 20 | -1
+  io: OnTrigger -> st2_boss_fade | Fade |  | 29 | 1
+  io: OnTrigger -> st2_boss_ready2 | Kill |  | 32 | -1
+  io: OnTrigger -> st2_boss | SetDamageFilter | human | 32 | -1
+  io: OnTrigger -> st2_boss_fail_relay | Trigger |  | 33 | -1
+  io: OnTrigger -> cmd | Command | say ***Kill the boss in Two minutes*** | 33 | 1
+  io: OnTrigger -> st2_tele3_des | AddOutput | origin -14848 11104 -1632 | 19.5 | -1
+  io: OnTrigger -> st2_boss_pattern_timer | Enable |  | 28 | 1
+  io: OnTrigger -> round_timer | AddTime | 300 | 0 | -1
+
+[func_movelinear] id=15477 name='st2_boss_laser_move' position=(-14848,12000,-2760)
+  props: startposition='0', speed='1000', spawnflags='8', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedistance='5000', movedir='0 270 0', disablereceiveshadows='0', blockdamage='0'
+  io: OnFullyOpen -> !self | KillHierarchy |  | 0 | -1
+
+[point_template] id=15539 name='st2_boss_laser_temp' position=(-14416,11984,-2784)
+  props: Template03='st2_boss_laser_relay', Template02='st2_boss_laser_move', Template01='st2_boss_laser_hurt', spawnflags='0'
+
+[func_movelinear] id=16593 name='st2_boss_bullet_move' position=(-14408,12064,-2740)
+  props: startposition='0', speed='600', spawnflags='8', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedistance='4000', movedir='0 270 0', disablereceiveshadows='0', blockdamage='0'
+  io: OnFullyOpen -> !self | KillHierarchy |  | 0 | -1
+
+[point_template] id=16723 name='st2_boss_bullet_tem' position=(-14408,12064,-2768)
+  props: Template06='st2_boss_bullet_move', Template05='st2_boss_bullet_relay', Template04='st2_boss_bullet_hurt', Template03='st2_boss_bullet_spr', Template02='st2_boss_bullet_spri', spawnflags='0'
+
+[env_entity_maker] id=16749 name='st2_boss_bullet_maker' position=(-14368,12064,-2752)
+  props: spawnflags='0', PostSpawnSpeed='0', PostSpawnInheritAngles='0', PostSpawnDirectionVariance='0.15', PostSpawnDirection='0 0 0', EntityTemplate='st2_boss_bullet_tem', angles='0 0 0'
+
+[func_movelinear] id=17105 name='st2_boss_jump_move1' position=(-14400,11296,-2808)
+  props: startposition='0', speed='300', spawnflags='8', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedistance='960', movedir='0 180 0', disablereceiveshadows='0', blockdamage='0'
+  io: OnFullyOpen -> !self | Close |  | 0 | -1
+
+[func_movelinear] id=17139 name='st2_boss_jump_move2' position=(-14400,10400,-2808)
+  props: startposition='0', speed='300', spawnflags='8', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', parentname='st2_boss_jump_move1', movedistance='960', movedir='0 180 0', disablereceiveshadows='0', blockdamage='0'
+
+[func_movelinear] id=17168 name='st2_boss_jump' position=(-14400,10848,-2808)
+  props: startposition='0', speed='300', spawnflags='8', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', parentname='st2_boss_jump_move1', movedistance='960', movedir='0 180 0', disablereceiveshadows='0', blockdamage='0'
+
+[point_template] id=17238 name='st2_boss_jump_tem' position=(-14400,11296,-2808)
+  props: Template06='st2_boss_jump_relay', Template05='st2_boss_jump_move2', Template04='st2_boss_jump_hurt', Template03='st2_boss_jump', Template02='st2_boss_jump_move1', spawnflags='2'
+
+[func_movelinear] id=17285 name='st2_boss_down1' position=(-14848,10688,-1216)
+  props: startposition='0', speed='600', spawnflags='8', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedistance='1800', movedir='90 0 0', disablereceiveshadows='0', blockdamage='0'
+  io: OnFullyOpen -> !self | Kill |  | 0 | -1
+  io: OnFullyOpen -> st2_boss_down_hurt1 | Kill |  | 0 | -1
+
+[func_movelinear] id=17304 name='st2_boss_down2' position=(-14848,11072,-1216)
+  props: startposition='0', speed='600', spawnflags='8', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', movedistance='1800', movedir='90 0 0', disablereceiveshadows='0', blockdamage='0'
+  io: OnFullyOpen -> !self | Kill |  | 0 | -1
+  io: OnFullyOpen -> st2_boss_down_hurt2 | Kill |  | 0 | -1
+
+[point_template] id=17468 name='st2_boss_down_temp1' position=(-14848,10688,-1216)
+  props: Template04='st2_boss_down_relay1', Template03='st2_boss_down_hurt1', Template02='st2_boss_down1', spawnflags='2'
+
+[point_template] id=17489 name='st2_boss_down_temp2' position=(-14848,11072,-1216)
+  props: Template04='st2_boss_down_relay2', Template03='st2_boss_down_hurt2', Template02='st2_boss_down2', spawnflags='2'
+
+[trigger_once] id=19468 name='st2_fail_trigger' position=(-13504,-9856,-2880)
+  props: StartDisabled='0', spawnflags='1', filtername='zombie'
+  io: OnStartTouch -> cmd | Command | say ***FAIL*** | 0 | 1
+  io: OnStartTouch -> st2_white_cube | Break |  | 0 | -1
+  io: OnStartTouch -> st2_fail_nuke | Enable |  | 0 | -1
+
+[func_breakable] id=19488 name='st2_white_cube' position=(-13504,-9855.98,-2880)
+  props: spawnobject='0', spawnflags='1', rendermode='0', renderfx='0', rendercolor='255 255 255', renderamt='255', propdata='0', pressuredelay='0', physdamagescale='1.0', PerformanceMode='0', nodamageforces='0', minhealthdmg='0', material='0', health='0', gibdir='0 0 0', explosion='0', ExplodeRadius='0', explodemagnitude='0', ExplodeDamage='0', disableshadows='0', disablereceiveshadows='0'
+
+[trigger_once] id=19624 name='st2_clear_tri' position=(-5632,-4096,-864)
+  props: StartDisabled='0', spawnflags='1'
+  io: OnTrigger -> cmd | Command | say ***STAGE 2 Complete*** | 0 | 1
+  io: OnTrigger -> map | Display |  | 0 | -1
+  io: OnTrigger -> cmd | Command | say ***MAP BY Kizan Flandre*** | 3 | 1
+  io: OnTrigger -> level_counter | SetValue | 1 | 5 | -1
+  io: OnTrigger -> cmd | Command | say ***Thank you for playing*** | 7 | -1
+  io: OnTrigger -> cmd | Command | say ***Map Reset*** | 8 | -1
+  io: OnTrigger -> st2_clear_nuke | Enable |  | 9 | -1
+  io: OnTrigger -> blue_win | RoundWin |  | 5 | -1
+  io: OnTrigger -> port | Display |  | 0 | -1
+
+[trigger_multiple] id=20216 name='nf_tri' position=(0,0,120)
+  props: wait='1', StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> !activator | SetDamageFilter | nf | 0 | -1
+
+[game_text] id=22821 name='port' position=(0,-192,8)
+  props: y='0.7', x='-1', spawnflags='1', message='Ported & Fixed by Cream Tea', holdtime='5', fxtime='0.25', fadeout='0.5', fadein='1.5', effect='0', color2='240 110 0', color='0 0 255', channel='4'
+
+[path_track] id=23425 name='st2_ele_track2' position=(-8096,6656,-2688)
+  props: spawnflags='0', orientationtype='1', angles='0 0 0'
+  io: OnPass -> st2_ele_tele | Enable |  | 7 | -1
+
+[trigger_teleport_relative] id=23993 name='' position=(-7712,6656,-2656)
+  props: teleportoffset='-128 0 -128', StartDisabled='0', spawnflags='1'
+
+[trigger_multiple] id=24498 name='' position=(0,0,160)
+  props: wait='1', StartDisabled='0', spawnflags='1'
+  io: OnStartTouch -> !activator | SetModelScale | 0.8 | 0 | -1
+
+[func_ladder] id=5000 name='' position=(-3648,5360,1664)
+
+[func_ladder] id=5010 name='' position=(1072,2560,3296)
+
+[func_ladder] id=5019 name='' position=(-704,4096,3040)
+
+[func_ladder] id=5028 name='' position=(5608,64,416)
+
+[func_ladder] id=5037 name='' position=(5608,-576,416)
+
+[func_ladder] id=5045 name='' position=(5608,-256,704)
+
+[func_ladder] id=5053 name='' position=(-12344,5504,-2688)
+
+SERVER COMMAND OUTPUTS:
+  start_tri / OnTrigger (+0s): say ***10 seconds***
+  start_tri / OnTrigger (+7s): say ***Thanks to Hestia reflelia***
+  start_tri / OnTrigger (+8s): say ***DJ_tusla Aoba Dus?K P0P***
+  start_tri / OnTrigger (+9s): say ***And you playing this map***
+  level_case / OnCase01 (+2s): say ***STAGE 1***
+  level_case / OnCase01 (+5s): say ***White is Floor and Wall***
+  level_case / OnCase02 (+2s): say ***STAGE 2***
+  level1_button / OnPressed (+0s): say ***Someone pressed STAGE1 button in Admin room***
+  level1_button / OnPressed (+2s): say ***Round will restart in 5 seconds***
+  level2_button / OnPressed (+0s): say ***Someone pressed STAGE2 button in Admin room***
+  level2_button / OnPressed (+2s): say ***Round will restart in 5 seconds***
+  st1_black / OnStartTouch (+0s): say ***Black is Door or Teleport***
+  st1_door1_tri / OnStartTouch (+0s): say ***15 seconds***
+  st1_door1_tri / OnStartTouch (+10s): say ***5 seconds***
+  st1_door1_tri / OnStartTouch (+0s): say ***20 seconds***
+  st1_door1_tri / OnStartTouch (+15s): say ***5 seconds***
+  st1_b_e / OnStartTouch (+0s): say ***And black is the elevator***
+  st1_button1 / OnPressed (+0s): say ***25 seconds***
+  st1_button1 / OnPressed (+10s): say ***15 seconds***
+  st1_button1 / OnPressed (+20s): say ***5 seconds***
+  st1_marble / OnStartTouch (+0s): say ***Marble is button***
+  st1_pink / OnStartTouch (+0s): say ***Pink is a ladder***
+  st1_tele2_tri / OnStartTouch (+0s): say ***30 seconds***
+  st1_tele2_tri / OnStartTouch (+15s): say ***15 seconds***
+  st1_tele2_tri / OnStartTouch (+25s): say ***5 seconds***
+  st1_door2_tri / OnStartTouch (+0s): say ***40 seconds***
+  st1_door2_tri / OnStartTouch (+20s): say ***20 seconds***
+  st1_door2_tri / OnStartTouch (+35s): say ***5 seconds***
+  st1_tele3_tri / OnStartTouch (+0s): say ***30 seconds***
+  st1_tele3_tri / OnStartTouch (+25s): say ***5 seconds***
+  st1_tele3_tri / OnStartTouch (+15s): say ***15 seconds***
+  st1_trap / OnStartTouch (+0s): say ***Wood is a Trap***
+  st1_door3_tri / OnStartTouch (+0s): say ***20 seconds***
+  st1_door3_tri / OnStartTouch (+15s): say ***5 seconds***
+  st1_tele4_tri / OnStartTouch (+0s): say ***30 seconds***
+  st1_tele4_tri / OnStartTouch (+15s): say ***15 seconds***
+  st1_tele4_tri / OnStartTouch (+25s): say ***5 seconds***
+  st1_door4_tri / OnStartTouch (+0s): say ***Defend this position***
+  st1_door4_tri / OnStartTouch (+10s): say ***40 seconds***
+  st1_door4_tri / OnStartTouch (+30s): say ***20 seconds***
+  st1_door4_tri / OnStartTouch (+40s): say ***10 seconds***
+  st1_door4_tri / OnStartTouch (+45s): say ***5 seconds***
+  st1_final_tri / OnStartTouch (+46s): say ***30 seconds***
+  st1_final_tri / OnStartTouch (+61s): say ***15 seconds***
+  st1_final_tri / OnStartTouch (+71s): say ***5 seconds***
+  st1_fail / OnStartTouch (+0s): say ***FAIL***
+  st1_clear_tri / OnTrigger (+0s): say ***STAGE 1 Complete***
+  st1_clear_tri / OnTrigger (+3s): say ***MAP BY Kizan Flandre***
+  st2_door1_tri / OnStartTouch (+0s): say ***20 seconds***
+  st2_door1_tri / OnStartTouch (+15s): say ***5 seconds***
+  st2_start_tri / OnStartTouch (+0s): say ***Remember wood is a trap***
+  st2_door2_tri / OnStartTouch (+0s): say ***25 seconds***
+  st2_door2_tri / OnStartTouch (+20s): say ***5 seconds***
+  st2_tele1_tri / OnStartTouch (+0s): say ***30 seconds***
+  st2_tele1_tri / OnStartTouch (+15s): say ***15 seconds***
+  st2_tele1_tri / OnStartTouch (+25s): say ***5 seconds***
+  st2_door3_tri / OnStartTouch (+0s): say ***15 seconds***
+  st2_door3_tri / OnStartTouch (+10s): say ***5 seconds***
+  st2_tele2_tri / OnStartTouch (+0s): say ***25 seconds***
+  st2_tele2_tri / OnStartTouch (+20s): say ***5 seconds***
+  st2_button1 / OnPressed (+0s): say ***20 seconds***
+  st2_button1 / OnPressed (+15s): say ***5 seconds***
+  st2_button2_1 / OnPressed (+0s): say ***10 seconds***
+  st2_button2_2 / OnPressed (+0s): say ***10 seconds***
+  st2_button2_3 / OnPressed (+0s): say ***25 seconds***
+  st2_button2_3 / OnPressed (+10s): say ***15 seconds***
+  st2_button2_3 / OnPressed (+20s): say ***5 seconds***
+  st2_boss_fail_relay / OnTrigger (+100s): say ***20 seconds***
+  st2_boss_fail_relay / OnTrigger (+120s): say ***FAIL***
+  st2_boss_tri / OnTrigger (+33s): say ***Kill the boss in Two minutes***
+  st2_boss_pattern_case / OnCase01 (+1s): say ***Hold S Key when Gravity is running***
+  st2_boss_pattern_case / OnCase01 (+2s): say ***3***
+  st2_boss_pattern_case / OnCase01 (+3s): say ***2***
+  st2_boss_pattern_case / OnCase01 (+4s): say ***1***
+  st2_boss_pattern_case / OnCase02 (+0s): say ***Upper Laser***
+  st2_boss_pattern_case / OnCase02 (+2s): say ***Triggered twice***
+  st2_boss_pattern_case / OnCase02 (+1s): say ***Crouch***
+  st2_boss_pattern_case / OnCase03 (+0s): say ***Zombies are coming from behind you***
+  st2_boss_pattern_case / OnCase04 (+0s): say ***Plasma bullet***
+  st2_boss_pattern_case / OnCase05 (+0s): say ***Get ready to jump***
+  st2_boss_pattern_case / OnCase06 (+0s): say ***Go to the Front Hurry!!***
+  st2_boss_pattern_case / OnCase06 (+5s): say ***Go to the Back Hurry!!***
+  st2_boss_pattern_case / OnCase01 (+0s): say ***Gravity***
+  st2_escape_relay / OnTrigger (+100s): say ***15 seconds***
+  st2_escape_relay / OnTrigger (+110s): say ***5 seconds***
+  st2_escape_relay / OnTrigger (+122s): say ***Protect the white cube***
+  st2_escape_relay / OnTrigger (+147s): say ***20 seconds***
+  st2_escape_relay / OnTrigger (+157s): say ***10 seconds***
+  st2_fail_trigger / OnStartTouch (+0s): say ***FAIL***
+  st2_clear_tri / OnTrigger (+0s): say ***STAGE 2 Complete***
+  st2_clear_tri / OnTrigger (+3s): say ***MAP BY Kizan Flandre***
+  st2_clear_tri / OnTrigger (+7s): say ***Thank you for playing***
+  st2_clear_tri / OnTrigger (+8s): say ***Map Reset***
+
+INTEGRITY HINTS:
+  Output targets not matched to a targetname: 0
+  Treat unmatched targets as review hints; some Source special targets and map conventions are not represented as targetnames.

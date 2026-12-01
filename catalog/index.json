@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "generated_by": "scripts/analyze_vmf.py",
-  "map_count": 2,
+  "map_count": 3,
   "maps": [
     {
       "map_id": "ze_ascension_v6b",
@@ -135,6 +135,68 @@
         "logic": "logic/ze_metro_world_v1_2_tf2_d_logic.txt",
         "json": "data/ze_metro_world_v1_2_tf2_d.json",
         "report": "reports/ze_metro_world_v1_2_tf2_d.md"
+      }
+    },
+    {
+      "map_id": "ze_no_title_tf2_v1_d",
+      "map_name": "ze_no_title_tf2_v1_d",
+      "source_file": "ze_no_title_tf2_v1_d.vmf",
+      "entity_count": 388,
+      "relevant_entity_count": 294,
+      "connection_count": 327,
+      "source_size_bytes": 1198699,
+      "source_sha256": "cbb6e141014b82bdda91c3409e1352e167482e89b9bbdc04e3b5ab30622f598b",
+      "provenance": {
+        "type": "vmf"
+      },
+      "class_counts": {
+        "ambient_generic": 6,
+        "env_entity_maker": 1,
+        "env_fade": 5,
+        "env_sprite": 7,
+        "env_spritetrail": 1,
+        "filter_activator_tfteam": 2,
+        "filter_damage_type": 1,
+        "func_breakable": 27,
+        "func_button": 7,
+        "func_ladder": 7,
+        "func_movelinear": 7,
+        "func_respawnroom": 2,
+        "func_tracktrain": 3,
+        "func_wall_toggle": 5,
+        "game_round_win": 2,
+        "game_text": 2,
+        "info_observer_point": 1,
+        "info_player_teamspawn": 64,
+        "info_target": 2,
+        "info_teleport_destination": 25,
+        "light": 34,
+        "light_environment": 1,
+        "logic_case": 5,
+        "logic_relay": 10,
+        "logic_timer": 2,
+        "math_counter": 2,
+        "path_track": 6,
+        "point_servercommand": 1,
+        "point_template": 6,
+        "team_round_timer": 1,
+        "trigger_hurt": 46,
+        "trigger_multiple": 3,
+        "trigger_once": 28,
+        "trigger_push": 2,
+        "trigger_teleport": 62,
+        "trigger_teleport_relative": 1,
+        "water_lod_control": 1
+      },
+      "server_command_count": 93,
+      "client_command_count": 0,
+      "unclassified_command_count": 0,
+      "timer_count": 3,
+      "stage_logic_count": 19,
+      "outputs": {
+        "logic": "logic/ze_no_title_tf2_v1_d_logic.txt",
+        "json": "data/ze_no_title_tf2_v1_d.json",
+        "report": "reports/ze_no_title_tf2_v1_d.md"
       }
     }
   ]
